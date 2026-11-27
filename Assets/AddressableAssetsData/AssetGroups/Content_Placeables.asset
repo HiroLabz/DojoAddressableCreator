@@ -159,6 +159,12 @@ MonoBehaviour:
     m_SerializedLabels:
     - default
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 5e3dac2e872e2104ebd0dd90f868be8a
+    m_Address: default/default_straight_wall_panel_glass
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - default
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 6b249fa5f679dd74398d08d64feb57a4
     m_Address: strawberry/default_wall_2
     m_ReadOnly: 0
@@ -255,6 +261,12 @@ MonoBehaviour:
     m_SerializedLabels:
     - default
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 9fb3e8943c4afef4a863368479d3fb89
+    m_Address: default/default_supercomputer_mvp
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - default
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: a51beec7b1cb7fd4799ba1a482aa79fc
     m_Address: default/default_divider_wall_large
     m_ReadOnly: 0
@@ -281,12 +293,6 @@ MonoBehaviour:
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: bc3efb788555e204f8c3e6ca5bad7365
     m_Address: default/default_dojo_animated_pin
-    m_ReadOnly: 0
-    m_SerializedLabels:
-    - default
-    FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: bdaa07d4276f24147b6e3eb707ee861b
-    m_Address: default/default_straight_wall_panel
     m_ReadOnly: 0
     m_SerializedLabels:
     - default
