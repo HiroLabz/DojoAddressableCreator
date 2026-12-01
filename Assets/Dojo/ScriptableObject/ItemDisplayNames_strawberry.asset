@@ -1,0 +1,56 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cfae269b1b66cc54694a4d20e5d7ac0f, type: 3}
+  m_Name: ItemDisplayNames_strawberry
+  m_EditorClassIdentifier: Dojo.Game.Editor::Dojo.Game.Editor.ItemDisplayNames
+  pack: strawberry
+  entries:
+  - prefabGuid: b0f99412d6000f046a819131bdf27f8a
+    prefabName: default_chair
+    displayName: 
+    missing: 0
+  - prefabGuid: 458308f0c43310c4ab34e90089eabc0d
+    prefabName: default_chair_blue
+    displayName: 
+    missing: 0
+  - prefabGuid: 5979e6c010b56a64b846b8731e47dea7
+    prefabName: default_chair_red
+    displayName: 
+    missing: 0
+  - prefabGuid: 7d07125ead86ad34683e56e3ffbbe403
+    prefabName: default_floor_1
+    displayName: 
+    missing: 0
+  - prefabGuid: 1ec64030ed9feee4f858b88c103386ef
+    prefabName: default_monitor_1
+    displayName: 
+    missing: 0
+  - prefabGuid: 22fe59fab85ac764f8f4595df1356939
+    prefabName: default_table_orange
+    displayName: 
+    missing: 0
+  - prefabGuid: 99eba9f6a26fba948a4767dd6c26c96f
+    prefabName: default_table_white
+    displayName: 
+    missing: 0
+  - prefabGuid: 0cf83f2d27b2fb34b9cd517e301388f8
+    prefabName: default_wall_1
+    displayName: 
+    missing: 0
+  - prefabGuid: 6b249fa5f679dd74398d08d64feb57a4
+    prefabName: default_wall_2
+    displayName: 
+    missing: 0
+  - prefabGuid: 9e94b7192d1cc4344a843b191bb9aadd
+    prefabName: default_wall_3
+    displayName: 
+    missing: 0
