@@ -1653,7 +1653,8 @@ namespace Dojo.Game.Placement
                 // shows this one, so it is said out loud.
                 if (hub != null
                     && (previewRejection == PlacementRejection.NoOtherFloor
-                        || previewRejection == PlacementRejection.BlockedOnAnotherFloor))
+                        || previewRejection == PlacementRejection.BlockedOnAnotherFloor
+                        || previewRejection == PlacementRejection.FloorOverlaps))
                 {
                     hub.Publish(new PlacementRefused(previewRejection, -1));
                 }

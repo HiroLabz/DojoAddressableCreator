@@ -264,6 +264,7 @@ namespace Dojo.Game.Placement
         public void RefreshFloors(Transform except)
         {
             floors.Clear();
+            ForgetFloorSlabs();
 
             // Ground the player has laid. Measured from renderers rather than colliders, and
             // deliberately: this project runs with Physics.autoSyncTransforms off, so a collider
@@ -798,7 +799,7 @@ namespace Dojo.Game.Placement
 
             Bounds own;
             if (floor == null || !floor.IsFloor || snapDistance <= 0f
-                || !TryRendererBounds(floor.gameObject, out own))
+                || !TrySlabBounds(floor, out own))
             {
                 return false;
             }
@@ -898,23 +899,26 @@ namespace Dojo.Game.Placement
         public bool OverlapsFloor(FurniturePiece floor, Transform except = null)
         {
             Bounds own;
-            if (floor == null || !TryRendererBounds(floor.gameObject, out own))
+            if (floor == null || !TrySlabBounds(floor, out own))
             {
                 return false;
             }
 
             var storey = Grid.StoreyAt(own.max.y);
+            var slabs = FloorSlabs();
 
-            foreach (var other in FindObjectsByType<FurniturePiece>(FindObjectsInactive.Exclude, FindObjectsSortMode.None))
+            for (var i = 0; i < slabs.Count; i++)
             {
-                if (other == floor || !other.IsFloor || other.transform.IsChildOf(floor.transform)
+                var other = slabs[i].piece;
+
+                if (other == null || other == floor || other.transform.IsChildOf(floor.transform)
                     || (except != null && other.transform.IsChildOf(except)))
                 {
                     continue;
                 }
 
-                Bounds slab;
-                if (!TryRendererBounds(other.gameObject, out slab) || Grid.StoreyAt(slab.max.y) != storey)
+                var slab = slabs[i].bounds;
+                if (Grid.StoreyAt(slab.max.y) != storey)
                 {
                     continue;
                 }
@@ -927,6 +931,69 @@ namespace Dojo.Game.Placement
 
             return false;
         }
+
+        /// <summary>
+        /// The tile itself, without what it carries. While a loose tile is dragged, the walls and
+        /// objects standing on its edges ride along as its children, and their renderers would
+        /// widen it past the next tile (Bob's review of #257): only renderers that belong to this
+        /// piece, not to a piece under it, are measured.
+        /// </summary>
+        public static bool TrySlabBounds(FurniturePiece piece, out Bounds bounds)
+        {
+            bounds = new Bounds();
+            var found = false;
+
+            if (piece == null)
+            {
+                return false;
+            }
+
+            foreach (var renderer in piece.GetComponentsInChildren<Renderer>(true))
+            {
+                if (renderer is ParticleSystemRenderer || renderer.GetComponentInParent<FurniturePiece>(true) != piece)
+                {
+                    continue;
+                }
+
+                if (!found) { bounds = renderer.bounds; found = true; }
+                else { bounds.Encapsulate(renderer.bounds); }
+            }
+
+            return found;
+        }
+
+        readonly List<(FurniturePiece piece, Bounds bounds)> slabCache = new List<(FurniturePiece, Bounds)>();
+        int slabCacheFrame = -1;
+
+        /// <summary>
+        /// Every floor tile and its slab, found once a frame while playing. A paint fill checks up
+        /// to <c>MostPieces</c> tiles in one frame and a drag checks one every cell, and a scene-wide
+        /// search for each was a visible freeze (Bob's review of #256). Outside Play, as in the
+        /// tests, it is found afresh each time, since nothing there moves the frame on.
+        /// </summary>
+        List<(FurniturePiece piece, Bounds bounds)> FloorSlabs()
+        {
+            if (Application.isPlaying && slabCacheFrame == Time.frameCount)
+            {
+                return slabCache;
+            }
+
+            slabCache.Clear();
+            slabCacheFrame = Application.isPlaying ? Time.frameCount : -1;
+
+            foreach (var other in FindObjectsByType<FurniturePiece>(FindObjectsInactive.Exclude, FindObjectsSortMode.None))
+            {
+                if (other.IsFloor && TrySlabBounds(other, out var slab))
+                {
+                    slabCache.Add((other, slab));
+                }
+            }
+
+            return slabCache;
+        }
+
+        /// <summary>Forgets this frame's floor tiles, after one was laid, moved or removed.</summary>
+        public void ForgetFloorSlabs() => slabCacheFrame = -1;
 
         /// <summary>
         /// Whether two slabs, seen from above, run into each other by more than

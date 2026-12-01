@@ -387,11 +387,20 @@ namespace Dojo.Game.UI
         /// Red because it is a refusal. The footprint only shows the floor on screen, so without
         /// this the player sees red under a spot that looks perfectly clear.
         /// </remarks>
+        /// <summary>Said when a floor tile would lie over one already laid (Bob's review of #257).</summary>
+        public const string FloorOverlapWords = "It would lie over floor already laid there. Move it so its edges meet the next tile.";
+
         void OnPlacementRefused(PlacementRefused e)
         {
             string body;
+            var title = "Elevator can't go here";
 
-            if (e.Reason == PlacementRejection.NoOtherFloor)
+            if (e.Reason == PlacementRejection.FloorOverlaps)
+            {
+                title = "Tile can't go here";
+                body = FloorOverlapWords;
+            }
+            else if (e.Reason == PlacementRejection.NoOtherFloor)
             {
                 body = "There's no other floor to stop at from this spot. Lay floor tiles here on "
                     + "another floor first.";
@@ -411,13 +420,13 @@ namespace Dojo.Game.UI
 
             if (popups == null || popups.Affirmation == null)
             {
-                Debug.Log("[Floors] The elevator can't go here: " + body);
+                Debug.Log("[Floors] " + title + ": " + body);
                 return;
             }
 
             PopupManager.Instance.Show(popups.Affirmation)
                 .Tint(MessagePopup.Tone.Alert)
-                .Present("Elevator can't go here", body)
+                .Present(title, body)
                 .Caption(MessagePopup.Choice.Primary, "OK");
         }
 

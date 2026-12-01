@@ -115,5 +115,44 @@ namespace Dojo.Game.Tests.EditMode
             TileAt(0f, 0f, service.Grid.StoreyBase(1));
             Assert.AreEqual(PlacementRejection.None, service.Validate(held, Vector3Int.zero, new Vector2Int(4, 4)), "the tile upstairs is not alongside");
         }
+
+        /// <summary>
+        /// Bob's review of #257: a loose tile carrying a wall on its edge (re-parented under it for
+        /// the drag) could not go back beside the next tile, because the wall widened its bounds.
+        /// </summary>
+        [Test]
+        public void AWallRidingOnTheTile_DoesNotWidenIt()
+        {
+            TileAt(Tile, 0f);
+            var held = TileAt(0f, 0f);
+
+            // A wall standing on the held tile's east edge, carried as its child, poking over the seam.
+            var wall = GameObject.CreatePrimitive(PrimitiveType.Cube);
+            made.Add(wall);
+            wall.transform.localScale = new Vector3(0.2f, 2.5f, Tile);
+            wall.transform.position = new Vector3(Tile * 0.5f, 1.3f, 0f);
+            wall.AddComponent<FurniturePiece>().SetFootprint(new Vector2Int(1, 4));
+            wall.transform.SetParent(held.transform, true);
+
+            Assert.IsTrue(FurniturePlacementService.TrySlabBounds(held, out var slab));
+            Assert.AreEqual(Tile, slab.size.x, 0.001f, "only the tile is measured");
+            Assert.AreEqual(PlacementRejection.None, service.Validate(held, Vector3Int.zero, new Vector2Int(4, 4)), "back in its own spot, beside the next tile");
+        }
+
+        [Test]
+        public void TheSlab_StillCountsTheTilesOwnParts()
+        {
+            var held = TileAt(0f, 0f);
+
+            // A trim strip that belongs to the tile itself (no FurniturePiece of its own).
+            var trim = GameObject.CreatePrimitive(PrimitiveType.Cube);
+            made.Add(trim);
+            trim.transform.localScale = new Vector3(Tile + 0.2f, 0.02f, 0.1f);
+            trim.transform.position = new Vector3(0f, 0.06f, 0f);
+            trim.transform.SetParent(held.transform, true);
+
+            Assert.IsTrue(FurniturePlacementService.TrySlabBounds(held, out var slab));
+            Assert.AreEqual(Tile + 0.2f, slab.size.x, 0.001f);
+        }
     }
 }
