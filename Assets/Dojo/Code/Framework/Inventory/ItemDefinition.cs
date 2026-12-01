@@ -68,8 +68,22 @@ namespace Dojo.Framework.Inventory
         /// <summary>What this is. See <see cref="ItemCategories"/>.</summary>
         public string category;
 
-        /// <summary>Shown to the player.</summary>
+        /// <summary>
+        /// The name the pack was built with: the prefab's name, e.g. <c>default_chair_red</c>.
+        /// Shown to the player only when <see cref="displayName"/> is empty - read
+        /// <see cref="DisplayName"/> to show an item.
+        /// </summary>
         public string name;
+
+        /// <summary>
+        /// The name typed for this item in the Addressable Creator's ItemDisplayNames, e.g.
+        /// <c>Red Chair</c>. Empty for an item nobody has named yet, and in every pack built
+        /// before the field existed.
+        /// </summary>
+        public string displayName;
+
+        /// <summary>What the player sees: <see cref="displayName"/>, or <see cref="name"/> without one.</summary>
+        public string DisplayName => string.IsNullOrWhiteSpace(displayName) ? name : displayName.Trim();
 
         /// <summary>
         /// The content address of the object itself, and the string a saved world persists.
