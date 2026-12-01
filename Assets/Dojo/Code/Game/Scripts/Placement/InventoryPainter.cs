@@ -236,7 +236,21 @@ namespace Dojo.Game.Placement
             {
                 problem = "'" + name + "' could not be made into a piece.";
                 Debug.LogWarning("[Paint] " + problem);
-                ClearItem();
+
+                // With the brush up, it would otherwise stay live with no item and place nothing
+                // on every release (Bob's review of #256): it is put away, as Deselect does.
+                if (session && painter != null && painter.IsActive)
+                {
+                    painter.Cancel();   // OnEnded clears the rest and says so
+                }
+                else
+                {
+                    session = false;
+                    options = null;
+                    ClearItem();
+                    Raise();
+                }
+
                 return false;
             }
 
@@ -432,6 +446,15 @@ namespace Dojo.Game.Placement
                 wanted.RemoveRange(MostPieces, wanted.Count - MostPieces);
             }
 
+            if (isFloor && wanted.Count > 0)
+            {
+                floorAnchor = wanted[0].Origin;
+                foreach (var spot in wanted)
+                {
+                    floorAnchor = Vector2Int.Min(floorAnchor, spot.Origin);
+                }
+            }
+
             var placed = 0;
             var laidGround = false;
             var anyWall = false;
@@ -516,6 +539,25 @@ namespace Dojo.Game.Placement
 
                 // Floors keep their own height, as one dragged from the drawer does.
                 height = storeys != null ? storeys.ViewedBase : centre.y;
+
+                if (slabSize.x > 0f && slabSize.y > 0f && size.x > 0 && size.y > 0)
+                {
+                    var anchor = new Vector3Int(floorAnchor.x, floorAnchor.y, FloorKey);
+                    var anchorCentre = grid.CentreOf(anchor, size);
+                    var stepAcross = grid.CentreOf(anchor + new Vector3Int(size.x, 0, 0), size) - anchorCentre;
+                    var stepDown = grid.CentreOf(anchor + new Vector3Int(0, size.y, 0), size) - anchorCentre;
+                    var turned = (spot.Steps & 1) == 1;
+                    var slab = turned ? new Vector2(slabSize.y, slabSize.x) : slabSize;
+
+                    // Which of the slab's sides lies along each step, in the world.
+                    var slabAcross = Mathf.Abs(stepAcross.x) >= Mathf.Abs(stepAcross.z) ? slab.x : slab.y;
+                    var slabDown = Mathf.Abs(stepDown.x) >= Mathf.Abs(stepDown.z) ? slab.x : slab.y;
+
+                    centre = EdgeToEdge(anchorCentre, stepAcross, stepDown,
+                        Mathf.RoundToInt((spot.Origin.x - floorAnchor.x) / (float)size.x),
+                        Mathf.RoundToInt((spot.Origin.y - floorAnchor.y) / (float)size.y),
+                        slabAcross, slabDown);
+                }
             }
             else
             {
@@ -659,9 +701,58 @@ namespace Dojo.Game.Placement
                 }
             }
 
+            // The slab's real size, unturned: a floor's footprint rounds up to whole cells (the
+            // 4.89m office slab is 20 cells, 5m), so tiles are spaced by this, not by the grid.
+            slabSize = Vector2.zero;
+            if (isFloor && TryMeasure(piece, out var slab))
+            {
+                slabSize = new Vector2(slab.size.x, slab.size.z);
+            }
+
             // Kept only to measure and check spots with: never seen, never in the way.
             piece.gameObject.SetActive(false);
             return true;
+        }
+
+        /// <summary>The template's renderers, all together: it carries nothing, so this is its slab.</summary>
+        static bool TryMeasure(FurniturePiece piece, out Bounds bounds)
+        {
+            bounds = new Bounds();
+            var found = false;
+
+            foreach (var renderer in piece.GetComponentsInChildren<Renderer>(true))
+            {
+                if (renderer is ParticleSystemRenderer)
+                {
+                    continue;
+                }
+
+                if (!found) { bounds = renderer.bounds; found = true; }
+                else { bounds.Encapsulate(renderer.bounds); }
+            }
+
+            return found;
+        }
+
+        /// <summary>The floor slab's measured width and depth, unturned; zero for anything else.</summary>
+        Vector2 slabSize;
+
+        /// <summary>The fill's lowest-corner spot, that floor tiles are laid out from edge to edge.</summary>
+        Vector2Int floorAnchor;
+
+        /// <summary>
+        /// Where a floor tile goes so that it meets the tiles before it edge to edge: the grid's
+        /// centre for the spot, drawn back towards the fill's first tile by what the footprint's
+        /// rounding added per tile (Bob's review of #256: 11cm seams with the 4.89m slab).
+        /// </summary>
+        public static Vector3 EdgeToEdge(Vector3 anchorCentre, Vector3 stepAcross, Vector3 stepDown,
+            int across, int down, float slabAcross, float slabDown)
+        {
+            var a = stepAcross.magnitude;
+            var d = stepDown.magnitude;
+            var fitAcross = a > 0f && slabAcross > 0f ? Mathf.Min(1f, slabAcross / a) : 1f;
+            var fitDown = d > 0f && slabDown > 0f ? Mathf.Min(1f, slabDown / d) : 1f;
+            return anchorCentre + stepAcross * (across * fitAcross) + stepDown * (down * fitDown);
         }
 
         void ClearItem()
@@ -686,6 +777,7 @@ namespace Dojo.Game.Placement
             isFloor = false;
             isWall = false;
             ghost.Clear();
+            slabSize = Vector2.zero;
             spots = new List<PaintLayout.Spot>();
             previewCells.Clear();
             Turns = 0;
