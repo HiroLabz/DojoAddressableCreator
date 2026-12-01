@@ -203,6 +203,22 @@ namespace Dojo.Game.Placement
         /// <summary>The piece under the player's control, or null.</summary>
         public FurniturePiece Held => held;
 
+        /// <summary>The layer a piece is on while it is being carried.</summary>
+        public int GhostLayer => ghostLayer;
+
+        /// <summary>The layer a piece is on once it is put down.</summary>
+        public int PlacedLayer => placedLayer;
+
+        /// <summary>
+        /// Rebuilds walking and repaths everyone after pieces were put down by something other
+        /// than this controller - a whole fill at once (<see cref="InventoryPainter"/>).
+        /// </summary>
+        public void RefreshAfterBulkPlacement()
+        {
+            RebuildNavigation();
+            RepathActors();
+        }
+
         /// <summary>
         /// Stops a new gesture being started, while leaving one already running alone.
         /// </summary>

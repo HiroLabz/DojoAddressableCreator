@@ -1445,6 +1445,11 @@ namespace Dojo.Game.Editor
             var guessed = new List<string>();
             var defaulted = new List<string>();
 
+            // The names typed in this pack's ItemDisplayNames, matched on the prefab's GUID. No asset, or an
+            // item nobody has named, leaves displayName empty and the game shows the prefab name.
+            var displayNames = ItemDisplayNames.Load(Pack);
+            var unnamed = new List<string>();
+
             foreach (var entry in entries)
             {
                 string how;
@@ -1464,6 +1469,7 @@ namespace Dojo.Game.Editor
                     id = Pack + "." + Slug(entry.prefabName),
                     category = category,
                     name = Readable(entry.prefabName),
+                    displayName = displayNames != null ? displayNames.DisplayNameFor(entry.prefabId) : string.Empty,
                     address = entry.prefabResource,
                     icon = entry.thumbnailResource,
                 };
@@ -1471,6 +1477,11 @@ namespace Dojo.Game.Editor
                 if (seen.Add(item.id))
                 {
                     items.Add(item);
+
+                    if (string.IsNullOrEmpty(item.displayName))
+                    {
+                        unnamed.Add(item.name);
+                    }
                 }
             }
 
@@ -1538,6 +1549,17 @@ namespace Dojo.Game.Editor
                     settings.SetDirty(AddressableAssetSettings.ModificationEvent.EntryModified, null, true, true);
                     AssetDatabase.SaveAssets();
                 }
+            }
+
+            if (displayNames == null)
+            {
+                report += "\n\nNo display names: " + ItemDisplayNames.AssetPathFor(Pack) + " does not exist yet "
+                    + "(Tools > Dojo > Addressables > Item Display Names makes it). Every item shows its prefab name.";
+            }
+            else if (unnamed.Count > 0)
+            {
+                report += "\n\nNo display name (" + unnamed.Count + ") - the game shows the prefab name; "
+                    + "type one in " + ItemDisplayNames.AssetPathFor(Pack) + ":\n  " + string.Join("\n  ", unnamed.ToArray());
             }
 
             if (guessed.Count > 0)
