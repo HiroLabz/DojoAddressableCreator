@@ -97,6 +97,14 @@ namespace Dojo.Game.Placement
         // Whether a cell is in the way, worked out once per cell: a floor lookup scans every slab.
         readonly Dictionary<Vector2Int, bool> blockedCache = new Dictionary<Vector2Int, bool>();
 
+        /// <summary>
+        /// The viewed floor's cells that already have ground, worked out once from the floor list.
+        /// Asking the service cell by cell went through every tile in the world for each of up to
+        /// ten thousand cells, which showed as lag while dragging a big box and as part of the
+        /// freeze when it was let go (Jacob by hand, 1 Dec). Null until needed; Forget drops it.
+        /// </summary>
+        HashSet<Vector2Int> groundCells;
+
         public InventoryPainter(
             PlacementController placement,
             FurniturePlacementService service,
@@ -406,7 +414,7 @@ namespace Dojo.Game.Placement
             }
 
             var at = new Vector3Int(cell.x, cell.y, key);
-            var ground = service.IsGroundUnder(at, Vector2Int.one);
+            var ground = isFloor ? GroundCells(key).Contains(cell) : service.IsGroundUnder(at, Vector2Int.one);
             var blocked = isFloor ? ground : !ground || service.HolderOf(at) != null;
 
             blockedCache[cell] = blocked;
@@ -417,6 +425,7 @@ namespace Dojo.Game.Placement
         void Forget()
         {
             blockedCache.Clear();
+            groundCells = null;
             spotsRevision = -1;
         }
 
@@ -622,11 +631,13 @@ namespace Dojo.Game.Placement
 
         bool AnyGroundIn(Vector3Int origin, Vector2Int size)
         {
+            var ground = GroundCells(origin.z);
+
             for (var x = 0; x < size.x; x++)
             {
                 for (var y = 0; y < size.y; y++)
                 {
-                    if (service.IsGroundUnder(new Vector3Int(origin.x + x, origin.y + y, origin.z), Vector2Int.one))
+                    if (ground.Contains(new Vector2Int(origin.x + x, origin.y + y)))
                     {
                         return true;
                     }
@@ -634,6 +645,49 @@ namespace Dojo.Game.Placement
             }
 
             return false;
+        }
+
+        /// <summary>
+        /// Every cell of the floor <paramref name="key"/> stands for whose centre lies on a patch of
+        /// ground, as <see cref="FurniturePlacementService.IsGroundUnder"/> would answer cell by cell.
+        /// </summary>
+        HashSet<Vector2Int> GroundCells(int key)
+        {
+            if (groundCells != null)
+            {
+                return groundCells;
+            }
+
+            groundCells = new HashSet<Vector2Int>();
+            var grid = service.Grid;
+            var storey = PlacementGrid.StoreyOfKey(key);
+            var slack = FurniturePlacementService.SeamTolerance;
+
+            foreach (var slab in service.FloorBounds)
+            {
+                if (grid.StoreyAt(slab.max.y) != storey)
+                {
+                    continue;
+                }
+
+                var low = grid.WorldToCell(new Vector3(slab.min.x, slab.center.y, slab.min.z));
+                var high = grid.WorldToCell(new Vector3(slab.max.x, slab.center.y, slab.max.z));
+
+                for (var x = Mathf.Min(low.x, high.x) - 1; x <= Mathf.Max(low.x, high.x) + 1; x++)
+                {
+                    for (var y = Mathf.Min(low.y, high.y) - 1; y <= Mathf.Max(low.y, high.y) + 1; y++)
+                    {
+                        var centre = grid.CellCentre(new Vector3Int(x, y, key));
+                        if (centre.x >= slab.min.x - slack && centre.x <= slab.max.x + slack
+                            && centre.z >= slab.min.z - slack && centre.z <= slab.max.z + slack)
+                        {
+                            groundCells.Add(new Vector2Int(x, y));
+                        }
+                    }
+                }
+            }
+
+            return groundCells;
         }
 
         void OnEnded()
