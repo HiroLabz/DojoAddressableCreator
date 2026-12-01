@@ -825,6 +825,17 @@ namespace Dojo.Game.Placement
                 placed.Set(prefabId, resource);
             }
 
+            // Ground keeps the height it is lifted at (below), so it must be lifted at the floor's
+            // own level. Built where the cursor was, over a tile already laid it sat on that tile's
+            // top and every tile from it went down 5cm proud of its neighbours: a step at every
+            // seam (Yuri's 14ze67xgq45).
+            if (piece.IsFloor)
+            {
+                var level = piece.transform.position;
+                level.y = baseHeight;
+                piece.transform.position = level;
+            }
+
             held = piece;
             heldFromInventory = true;
 
