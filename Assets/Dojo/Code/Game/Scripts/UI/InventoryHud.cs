@@ -344,9 +344,27 @@ namespace Dojo.Game.UI
                 return;
             }
 
-            paintCountLabel.text = pieces < 0
-                ? "Choose an item"
-                : pieces == 1 ? "1 piece" : pieces + " pieces";
+            paintCountLabel.text = PieceCountText(pieces);
+        }
+
+        /// <summary>
+        /// The count beside BRUSH | BOX. Past <see cref="InventoryPainter.MostPieces"/> it says only
+        /// that many will go down: a 676-tile box placed 500 and left a strip empty with nothing on
+        /// screen to say why (Jacob by hand, 1 Dec).
+        /// </summary>
+        public static string PieceCountText(int pieces)
+        {
+            if (pieces < 0)
+            {
+                return "Choose an item";
+            }
+
+            if (pieces > InventoryPainter.MostPieces)
+            {
+                return "first " + InventoryPainter.MostPieces + " of " + pieces;
+            }
+
+            return pieces == 1 ? "1 piece" : pieces + " pieces";
         }
 
         static void SetFace(Button button, bool selected, Sprite on, Sprite off)

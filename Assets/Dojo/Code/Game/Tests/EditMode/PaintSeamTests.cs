@@ -45,6 +45,15 @@ namespace Dojo.Game.Tests.EditMode
         }
 
         [Test]
+        public void TheCount_SaysWhenABoxIsOverTheLimit()
+        {
+            Assert.AreEqual("Choose an item", Dojo.Game.UI.InventoryHud.PieceCountText(-1));
+            Assert.AreEqual("1 piece", Dojo.Game.UI.InventoryHud.PieceCountText(1));
+            Assert.AreEqual("500 pieces", Dojo.Game.UI.InventoryHud.PieceCountText(500));
+            Assert.AreEqual("first 500 of 676", Dojo.Game.UI.InventoryHud.PieceCountText(676));
+        }
+
+        [Test]
         public void AnOblongSlab_UsesTheSideAlongEachStep()
         {
             // A 4.8 x 2.4 slab on 5m x 2.5m footprints.
