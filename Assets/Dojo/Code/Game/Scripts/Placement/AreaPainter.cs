@@ -91,6 +91,10 @@ namespace Dojo.Game.Placement
         bool erasing;
         bool dirty;
 
+        // What the session was started for, when it was started for something other than an area
+        // (AreaPaintOptions). Null for an area: every path below then runs exactly as it always did.
+        AreaPaintOptions options;
+
         // The box being dragged in AreaTool.Box: the cell it started on, what letting go does with
         // it, and the cells it covers now. boxing is false until a press lands on the floor's plane.
         bool boxing;
@@ -102,6 +106,55 @@ namespace Dojo.Game.Placement
 
         /// <summary>True while an area is being painted.</summary>
         public bool IsActive { get; private set; }
+
+        /// <summary>
+        /// True while the session is a fill (<see cref="AreaPaintOptions.ReleaseFills"/>): letting
+        /// go of the left button hands the cells over, and the right button cancels.
+        /// </summary>
+        public bool FillsOnRelease => IsActive && RightClickCancels(options);
+
+        /// <summary>
+        /// Goes up by one every time the painted cells, or the box over them, change. A caller
+        /// drawing something over the cells compares it with the last one it drew for, rather than
+        /// redoing its work every frame.
+        /// </summary>
+        public int Revision { get; private set; }
+
+        /// <summary>
+        /// The cells as they stand right now: the box as letting go of it would leave the
+        /// selection while one is being dragged, else the painted cells.
+        /// </summary>
+        public void PreviewInto(List<Vector3Int> into)
+        {
+            into.Clear();
+
+            if (boxing)
+            {
+                into.AddRange(PreviewCells());
+            }
+            else
+            {
+                into.AddRange(cells);
+            }
+        }
+
+        /// <summary>
+        /// Whether the right button cancels the session rather than committing it: only for a fill.
+        /// An area still commits on it.
+        /// </summary>
+        public static bool RightClickCancels(AreaPaintOptions options) => options != null && options.ReleaseFills;
+
+        /// <summary>
+        /// Whether letting go of the left button hands the cells over: only in a fill, and only
+        /// when the press that started the stroke landed on the world. The click on an inventory
+        /// tile that chose the item is over the panel, so it never fills anything.
+        /// </summary>
+        public static bool ReleaseFills(AreaPaintOptions options, bool strokeStarted) =>
+            RightClickCancels(options) && strokeStarted;
+
+        // Cells need ground under them unless the session says otherwise: floor is laid where
+        // there is none yet.
+        bool NeedsGround => options == null || options.NeedsGround;
 
         /// <summary>
         /// While true, no session can start: the camera is in a side view (<c>CameraViews</c>),
@@ -317,6 +370,21 @@ namespace Dojo.Game.Placement
         /// </returns>
         public bool Begin(List<Vector3> existing)
         {
+            return Begin(existing, null);
+        }
+
+        /// <summary>
+        /// Starts a session for something other than an area, with its own rules
+        /// (<see cref="AreaPaintOptions"/>). Null options is an area session, the same as
+        /// <see cref="Begin(List{Vector3})"/>.
+        /// </summary>
+        /// <remarks>
+        /// A session with options hands its cells to <see cref="AreaPaintOptions.Filled"/> and says
+        /// it is over through <see cref="AreaPaintOptions.Ended"/>. <see cref="Committed"/> and
+        /// <see cref="Cancelled"/> stay the areas' own, so the Areas panel never hears about it.
+        /// </remarks>
+        public bool Begin(List<Vector3> existing, AreaPaintOptions sessionOptions)
+        {
             if (IsActive)
             {
                 // Starting again mid-session would silently throw away whatever was painted, so
@@ -374,7 +442,7 @@ namespace Dojo.Game.Placement
             // reads as a broken brush rather than as an empty world. The dynamic scene starts with
             // its authored environment switched off, so this is the ordinary state of a fresh world
             // and not an error.
-            if (service.FloorCount == 0)
+            if (service.FloorCount == 0 && (sessionOptions == null || sessionOptions.NeedsGround))
             {
                 Debug.LogWarning("[Area] There is no floor in the world yet, so there is "
                     + "nowhere to paint an area. Lay some ground from the FLOOR tab first, then "
@@ -385,6 +453,7 @@ namespace Dojo.Game.Placement
             IsActive = true;
             painting = false;
             erasing = false;
+            options = sessionOptions;
 
             cells.Clear();
             Seed(existing);
@@ -443,8 +512,17 @@ namespace Dojo.Game.Placement
                 return;
             }
 
+            // Read before End, which lets go of them.
+            var ended = options;
+
             End();
             Log("CANCELLED");
+
+            if (ended != null)
+            {
+                ended.Ended?.Invoke();
+                return;
+            }
 
             var handler = Cancelled;
             if (handler != null)
@@ -473,8 +551,18 @@ namespace Dojo.Game.Placement
                 points.Add(CentreOf(cell));
             }
 
+            var ended = options;
+            var handed = ended != null ? new List<Vector3Int>(cells) : null;
+
             End();
             Log("COMMITTED " + points.Count + " cell(s)");
+
+            if (ended != null)
+            {
+                ended.Filled?.Invoke(handed);
+                ended.Ended?.Invoke();
+                return;
+            }
 
             var handler = Committed;
             if (handler != null)
@@ -489,6 +577,7 @@ namespace Dojo.Game.Placement
             painting = false;
             erasing = false;
             CancelBox();
+            options = null;
 
             // Erase mode belongs to the session, not to the painter, so it goes out with it —
             // whichever way the session ended. Every exit runs through here, which is why it is
@@ -555,7 +644,18 @@ namespace Dojo.Game.Placement
                 // took two presses, erase off then commit, and that was worse: right-click means
                 // "I am done here" and having it sometimes mean "half done" is a hassle rather
                 // than a safeguard. Commit drops erase mode on its way out.
-                Commit();
+                //
+                // A fill is the exception: its cells were handed over as each stroke ended, so the
+                // right button keeps the meaning it has for a piece in hand, cancel.
+                if (RightClickCancels(options))
+                {
+                    Cancel();
+                }
+                else
+                {
+                    Commit();
+                }
+
                 return;
             }
 
@@ -620,6 +720,13 @@ namespace Dojo.Game.Placement
             {
                 painting = true;
 
+                // A fill paints each stroke afresh: the last one has already been placed.
+                if (RightClickCancels(options))
+                {
+                    cells.Clear();
+                    dirty = true;
+                }
+
                 // Two ways to erase, and they mean the same thing to everything downstream: hold
                 // Ctrl for one stroke, or latch EraseMode from the panel and keep both hands free.
                 // The latched form exists because the obvious gesture — right-drag — is already
@@ -629,16 +736,33 @@ namespace Dojo.Game.Placement
                         && (keyboard.leftCtrlKey.isPressed || keyboard.rightCtrlKey.isPressed));
             }
 
+            if (RightClickCancels(options))
+            {
+                // Rubbing out means nothing in a fill: there is nothing kept to rub out.
+                erasing = false;
+            }
+
             if (mouse.leftButton.wasReleasedThisFrame)
             {
+                var fills = ReleaseFills(options, painting);
+
                 painting = false;
                 erasing = false;
+
+                if (fills)
+                {
+                    Flush();
+                }
             }
 
             Vector3 point;
             float top;
 
-            if (!TryFloorUnderCursor(mouse, out point, out top))
+            var aimed = NeedsGround
+                ? TryFloorUnderCursor(mouse, out point, out top)
+                : TryCursorOnFloorPlane(mouse, out point, out top);
+
+            if (!aimed)
             {
                 // Off the floor entirely: the brush turns red where it is rather than vanishing, so
                 // the player can see that the cursor is the problem and not the button.
@@ -682,7 +806,7 @@ namespace Dojo.Game.Placement
                 // floor it is over would otherwise paint past the edge of the ground, and an area
                 // is meant to be somewhere an agent can actually stand.
                 float ignored;
-                if (!service.TryFloorTopAt(CentreOf(cell), out ignored))
+                if (NeedsGround && !service.TryFloorTopAt(CentreOf(cell), out ignored))
                 {
                     continue;
                 }
@@ -727,10 +851,13 @@ namespace Dojo.Game.Placement
                 if (mouse.leftButton.wasPressedThisFrame && !OverUI() && onPlane)
                 {
                     boxing = true;
-                    boxMode = ModeFor(
-                        keyboard != null && (keyboard.leftCtrlKey.isPressed || keyboard.rightCtrlKey.isPressed),
-                        keyboard != null && (keyboard.leftShiftKey.isPressed || keyboard.rightShiftKey.isPressed),
-                        EraseMode);
+                    // A fill's box is always the whole of what is placed next.
+                    boxMode = RightClickCancels(options)
+                        ? BoxMode.Replace
+                        : ModeFor(
+                            keyboard != null && (keyboard.leftCtrlKey.isPressed || keyboard.rightCtrlKey.isPressed),
+                            keyboard != null && (keyboard.leftShiftKey.isPressed || keyboard.rightShiftKey.isPressed),
+                            EraseMode);
                     boxStart = CellAt(point, grid);
                     boxEnd = boxStart;
                     boxTop = top;
@@ -762,6 +889,13 @@ namespace Dojo.Game.Placement
 
             ApplyBox();
             Log("BOX " + boxMode + " applied: " + cells.Count + " cell(s) selected; right-click to save");
+
+            if (RightClickCancels(options))
+            {
+                Flush();
+                return;
+            }
+
             Redraw();
             return;
         }
@@ -827,12 +961,13 @@ namespace Dojo.Game.Placement
             {
                 // Floor cells only, the brush's rule: an area is somewhere an agent can stand.
                 float ignored;
-                if (service.TryFloorTopAt(CentreOf(cell), out ignored))
+                if (!NeedsGround || service.TryFloorTopAt(CentreOf(cell), out ignored))
                 {
                     boxCells.Add(cell);
                 }
             }
 
+            Revision++;
             DrawPanels(PreviewCells());
 
             var centre = grid.CentreOf(min, size);
@@ -912,6 +1047,7 @@ namespace Dojo.Game.Placement
 
             boxing = false;
             boxCells.Clear();
+            Revision++;
         }
 
         /// <summary>Drops a box in progress without applying it, and redraws the area as it is.</summary>
@@ -945,7 +1081,27 @@ namespace Dojo.Game.Placement
         void Redraw()
         {
             dirty = false;
+            Revision++;
             DrawPanels(cells);
+        }
+
+        /// <summary>
+        /// Hands the painted cells of a fill over and starts the next stroke empty. The session
+        /// stays open, so the same item paints again on the next drag.
+        /// </summary>
+        void Flush()
+        {
+            var handed = new List<Vector3Int>(cells);
+
+            cells.Clear();
+            Redraw();
+
+            Log("FILLED " + handed.Count + " cell(s)");
+
+            if (handed.Count > 0 && options != null && options.Filled != null)
+            {
+                options.Filled(handed);
+            }
         }
 
         /// <summary>Lays a panel on each of <paramref name="shown"/> that still has floor under it.</summary>
@@ -962,10 +1118,18 @@ namespace Dojo.Game.Placement
                 float top;
                 if (!service.TryFloorTopAt(centre, out top))
                 {
-                    // The floor under it has gone since it was painted. Kept in the set — an area
-                    // is the player's and the ground may come back — but there is nothing to draw
-                    // it on.
-                    continue;
+                    if (!NeedsGround)
+                    {
+                        // Floor being laid where there is none yet: drawn on the floor's own level.
+                        top = centre.y;
+                    }
+                    else
+                    {
+                        // The floor under it has gone since it was painted. Kept in the set — an
+                        // area is the player's and the ground may come back — but there is nothing
+                        // to draw it on.
+                        continue;
+                    }
                 }
 
                 panels.Add(new PlacementHighlight.MarkedArea
@@ -1174,6 +1338,28 @@ namespace Dojo.Game.Placement
 
         /// <summary>A box dragged from corner to corner (<see cref="BoxMode"/>); the right button finishes.</summary>
         Box,
+    }
+
+    /// <summary>
+    /// How a session started for something other than an area behaves
+    /// (<see cref="AreaPainter.Begin(List{Vector3}, AreaPaintOptions)"/>).
+    /// </summary>
+    public sealed class AreaPaintOptions
+    {
+        /// <summary>
+        /// Letting go of the left button hands the stroke's cells to <see cref="Filled"/> and the
+        /// session carries on; the right button cancels instead of committing.
+        /// </summary>
+        public bool ReleaseFills;
+
+        /// <summary>Cells need ground under them. False lets floor be painted where there is none yet.</summary>
+        public bool NeedsGround = true;
+
+        /// <summary>The cells of a stroke or a box, keyed by floor as the grid keys them.</summary>
+        public Action<List<Vector3Int>> Filled;
+
+        /// <summary>The session is over, however it ended.</summary>
+        public Action Ended;
     }
 
     /// <summary>What letting go of a box does with the cells already selected.</summary>

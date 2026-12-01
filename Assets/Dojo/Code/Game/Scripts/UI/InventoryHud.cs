@@ -2,8 +2,10 @@ using System;
 using System.Collections.Generic;
 using Dojo.Framework.Content;
 using Dojo.Framework.Inventory;
+using Dojo.Game.Placement;
 using TMPro;
 using UnityEngine;
+using UnityEngine.UI;
 using VContainer;
 using VContainer.Unity;
 
@@ -60,9 +62,41 @@ namespace Dojo.Game.UI
         [Tooltip("Shown instead of the grid when nothing survives the filters.")]
         [SerializeField] GameObject emptyState;
 
+        [Header("Paint")]
+        [Tooltip("PAINT, beside the item count: a tile click then chooses an item to paint across an "
+                 + "area instead of picking it up (ClickUp 14ze67xgq25).")]
+        [SerializeField] Button paintButton;
+
+        [Tooltip("PAINT's face while paint mode is on.")]
+        [SerializeField] Sprite paintOn;
+
+        [Tooltip("PAINT's face while paint mode is off.")]
+        [SerializeField] Sprite paintOff;
+
+        [Tooltip("BRUSH | BOX and the piece count, shown above the grid while paint mode is on.")]
+        [SerializeField] GameObject paintTools;
+
+        [SerializeField] Button brushButton;
+        [SerializeField] Button boxButton;
+
+        [Tooltip("How many pieces the stroke being painted would place, or what to do next.")]
+        [SerializeField] TextMeshProUGUI paintCountLabel;
+
+        [Tooltip("The grid's scroll view, moved down while the paint tools show above it.")]
+        [SerializeField] RectTransform gridArea;
+
         IObjectResolver resolver;
         IContentService content;
         IItemCatalog catalog;
+
+        InventoryPainter paint;
+        bool paintListening;
+        bool paintLooked;
+        bool paintToolsShown;
+        bool shownAvailable;
+        int shownPieces = -1;
+        Vector2 gridRestPosition;
+        Vector2 gridRestSize;
 
         readonly List<InventoryItemCard> cards = new List<InventoryItemCard>();
         readonly List<ItemDefinition> matched = new List<ItemDefinition>();
@@ -95,6 +129,240 @@ namespace Dojo.Game.UI
             {
                 searchField.onValueChanged.AddListener(OnSearchChanged);
             }
+
+            if (paintButton != null)
+            {
+                paintButton.onClick.AddListener(OnPaint);
+            }
+
+            if (brushButton != null)
+            {
+                brushButton.onClick.AddListener(() => ChooseTool(AreaTool.Brush));
+            }
+
+            if (boxButton != null)
+            {
+                boxButton.onClick.AddListener(() => ChooseTool(AreaTool.Box));
+            }
+
+            if (gridArea != null)
+            {
+                gridRestPosition = gridArea.anchoredPosition;
+                gridRestSize = gridArea.sizeDelta;
+            }
+        }
+
+        /// <summary>
+        /// The painter, found when first asked. Not every scene has a world to paint in, and the
+        /// hud is injected in all of them.
+        /// </summary>
+        InventoryPainter Paint
+        {
+            get
+            {
+                // Asked once: a scene with no world to paint in has no painter, and never will.
+                if (paint == null && resolver != null && !paintLooked)
+                {
+                    paintLooked = true;
+                    resolver.TryResolve(out paint);
+                }
+
+                return paint;
+            }
+        }
+
+        void OnEnable()
+        {
+            ListenToPaint(true);
+            RefreshPaint();
+        }
+
+        /// <summary>
+        /// The hud hidden - another tab chosen, or the inventory closed - turns paint mode off: a
+        /// brush left up behind a closed drawer would have nothing saying what it paints.
+        /// </summary>
+        void OnDisable()
+        {
+            if (paint != null)
+            {
+                string ignored;
+                paint.SetPaintMode(false, out ignored);
+            }
+
+            ListenToPaint(false);
+        }
+
+        void ListenToPaint(bool on)
+        {
+            var painter = on ? Paint : paint;
+
+            if (painter == null || on == paintListening)
+            {
+                return;
+            }
+
+            if (on)
+            {
+                painter.ModeChanged += RefreshPaint;
+
+                if (painter.Painter != null)
+                {
+                    painter.Painter.ToolChanged += OnToolChanged;
+                }
+            }
+            else
+            {
+                painter.ModeChanged -= RefreshPaint;
+
+                if (painter.Painter != null)
+                {
+                    painter.Painter.ToolChanged -= OnToolChanged;
+                }
+            }
+
+            paintListening = on;
+        }
+
+        void OnToolChanged(AreaTool tool) => RefreshPaint();
+
+        /// <summary>
+        /// The piece count follows the stroke, and PAINT hides itself while the room editor is open.
+        /// Both are read rather than told, so nothing has to remember to say.
+        /// </summary>
+        void Update()
+        {
+            var painter = Paint;
+            if (painter == null)
+            {
+                return;
+            }
+
+            if (!paintListening)
+            {
+                // Enabled before the scope injected it: listened to as soon as it can be found.
+                ListenToPaint(true);
+                RefreshPaint();
+            }
+
+            if (painter.Available != shownAvailable)
+            {
+                RefreshPaint();
+            }
+
+            if (paintToolsShown && painter.PreviewCount != shownPieces)
+            {
+                ShowPieceCount();
+            }
+        }
+
+        void OnPaint()
+        {
+            var painter = Paint;
+            if (painter == null)
+            {
+                return;
+            }
+
+            string problem;
+            painter.Toggle(out problem);
+            RefreshPaint();
+        }
+
+        void ChooseTool(AreaTool tool)
+        {
+            var painter = Paint;
+
+            if (painter != null && painter.HasSelection && painter.Painter != null)
+            {
+                painter.Painter.Tool = tool;
+            }
+        }
+
+        /// <summary>
+        /// Shows PAINT on the tabs that paint, lit while paint mode is on, and the tools and the
+        /// piece count while it is.
+        /// </summary>
+        void RefreshPaint()
+        {
+            var painter = Paint;
+            var available = painter != null && painter.Available;
+            var offered = available && InventoryPainter.Paints(category);
+            var on = offered && painter.PaintMode;
+
+            shownAvailable = available;
+
+            if (paintButton != null)
+            {
+                paintButton.gameObject.SetActive(offered);
+                SetFace(paintButton, on, paintOn, paintOff);
+            }
+
+            var box = on && painter.HasSelection && painter.Painter != null && painter.Painter.Tool == AreaTool.Box;
+            SetFace(brushButton, on && painter.HasSelection && !box, paintOn, paintOff);
+            SetFace(boxButton, box, paintOn, paintOff);
+
+            if (brushButton != null)
+            {
+                brushButton.interactable = on && painter.HasSelection;
+            }
+
+            if (boxButton != null)
+            {
+                boxButton.interactable = on && painter.HasSelection;
+            }
+
+            ShowTools(on);
+            ShowPieceCount();
+        }
+
+        void ShowTools(bool show)
+        {
+            if (paintTools != null)
+            {
+                paintTools.SetActive(show);
+            }
+
+            if (gridArea != null && show != paintToolsShown)
+            {
+                // The grid moves down under the tools rather than the tools covering its top row.
+                var room = show && paintTools != null ? ((RectTransform)paintTools.transform).sizeDelta.y + 8f : 0f;
+                gridArea.anchoredPosition = gridRestPosition - new Vector2(0f, room);
+                gridArea.sizeDelta = gridRestSize - new Vector2(0f, room);
+            }
+
+            paintToolsShown = show;
+        }
+
+        void ShowPieceCount()
+        {
+            var painter = paint;
+            var pieces = painter != null && painter.HasSelection ? painter.PreviewCount : -1;
+            shownPieces = painter != null ? painter.PreviewCount : -1;
+
+            if (paintCountLabel == null)
+            {
+                return;
+            }
+
+            paintCountLabel.text = pieces < 0
+                ? "Choose an item"
+                : pieces == 1 ? "1 piece" : pieces + " pieces";
+        }
+
+        static void SetFace(Button button, bool selected, Sprite on, Sprite off)
+        {
+            if (button == null)
+            {
+                return;
+            }
+
+            var face = button.targetGraphic as Image;
+            var sprite = selected ? on : off;
+
+            if (face != null && sprite != null)
+            {
+                face.sprite = sprite;
+            }
         }
 
         void OnDestroy()
@@ -108,6 +376,11 @@ namespace Dojo.Game.UI
             {
                 searchField.onValueChanged.RemoveListener(OnSearchChanged);
             }
+
+            if (paintButton != null)
+            {
+                paintButton.onClick.RemoveListener(OnPaint);
+            }
         }
 
         /// <summary>
@@ -117,8 +390,24 @@ namespace Dojo.Game.UI
         /// </summary>
         public void Show(string categoryKey)
         {
+            var changed = !string.Equals(category, categoryKey ?? string.Empty, StringComparison.OrdinalIgnoreCase);
+
             category = categoryKey ?? string.Empty;
             search = string.Empty;
+
+            // Another tab: the item chosen there is put away, but PAINT stays lit for the next one.
+            if (changed && paint != null)
+            {
+                if (InventoryPainter.Paints(category))
+                {
+                    paint.Deselect();
+                }
+                else
+                {
+                    string ignored;
+                    paint.SetPaintMode(false, out ignored);
+                }
+            }
 
             if (searchField != null)
             {
@@ -367,6 +656,8 @@ namespace Dojo.Game.UI
                     ? "Filter"
                     : "Filter " + category.ToLowerInvariant();
             }
+
+            RefreshPaint();
         }
 
         GameObject LoadPrefab(ItemDefinition item)

@@ -44,6 +44,12 @@ namespace Dojo.Game.UI
 
             /// <summary>Edit phase, painting an agent's area.</summary>
             Painting,
+
+            /// <summary>
+            /// Edit phase, painting an item from the inventory across an area (PAINT): letting go
+            /// places it, R turns it, and the right button cancels rather than finishing.
+            /// </summary>
+            Filling,
         }
 
         [Tooltip("Found in the scene if left empty.")]
@@ -98,7 +104,8 @@ namespace Dojo.Game.UI
             var now = Pick(
                 phase != null && phase.IsEdit,
                 placement != null && placement.IsBusy,
-                painter != null && painter.IsActive);
+                painter != null && painter.IsActive,
+                painter != null && painter.FillsOnRelease);
 
             var withManager = follow != null && follow.Target != null;
             var touch = InGame.Controllers.CameraRig.UsesTouch;
@@ -115,8 +122,11 @@ namespace Dojo.Game.UI
             label.text = Format(Steps(now, withManager, touch), keyColour, actionColour);
         }
 
-        /// <summary>Which line applies. Painting wins over a piece in hand; Play ignores both.</summary>
-        public static Context Pick(bool edit, bool placing, bool painting)
+        /// <summary>
+        /// Which line applies. Painting wins over a piece in hand; Play ignores both. A fill
+        /// (PAINT in the inventory) has its own line whichever tool it uses.
+        /// </summary>
+        public static Context Pick(bool edit, bool placing, bool painting, bool fills = false)
         {
             if (!edit)
             {
@@ -125,7 +135,7 @@ namespace Dojo.Game.UI
 
             if (painting)
             {
-                return Context.Painting;
+                return fills ? Context.Filling : Context.Painting;
             }
 
             return placing ? Context.Placing : Context.Edit;
@@ -182,6 +192,14 @@ namespace Dojo.Game.UI
                         "WHEEL", "BRUSH SIZE",
                         "RIGHT-CLICK", "DONE",
                         "ESC", "CANCEL");
+
+                case Context.Filling:
+                    return Pairs(
+                        "DRAG", "PAINT",
+                        "RELEASE", "PLACE",
+                        "R", "ROTATE",
+                        "WHEEL", "BRUSH SIZE",
+                        "RIGHT-CLICK", "CANCEL");
 
                 default:
                     return Pairs(
