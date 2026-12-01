@@ -909,24 +909,23 @@ namespace Dojo.Game.Placement
 
             for (var i = 0; i < slabs.Count; i++)
             {
-                var other = slabs[i].piece;
+                // The cheap test first: almost every tile in the world is nowhere near this one, and
+                // a 500-tile fill asks this for each tile against every other.
+                var slab = slabs[i].bounds;
+                if (!Overlaps(own, slab, FloorOverlapTolerance))
+                {
+                    continue;
+                }
 
-                if (other == null || other == floor || other.transform.IsChildOf(floor.transform)
+                var other = slabs[i].piece;
+                if (other == null || other == floor || Grid.StoreyAt(slab.max.y) != storey
+                    || other.transform.IsChildOf(floor.transform)
                     || (except != null && other.transform.IsChildOf(except)))
                 {
                     continue;
                 }
 
-                var slab = slabs[i].bounds;
-                if (Grid.StoreyAt(slab.max.y) != storey)
-                {
-                    continue;
-                }
-
-                if (Overlaps(own, slab, FloorOverlapTolerance))
-                {
-                    return true;
-                }
+                return true;
             }
 
             return false;
