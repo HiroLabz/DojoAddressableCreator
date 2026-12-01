@@ -262,6 +262,10 @@ namespace Dojo.Game.Systems
             builder.Register<RoomCatalog>(Lifetime.Singleton);
             builder.Register<RoomPlacer>(Lifetime.Singleton);
 
+            // PAINT in the inventory: the item chosen placed across a patch painted with the area
+            // brush (ClickUp 14ze67xgq25). An entry point because it ticks: the R key and the ghosts.
+            builder.RegisterEntryPoint<InventoryPainter>().AsSelf();
+
             // Making rooms: the ones the player has made, kept on disk, and the session that
             // swaps the world for a blank floor and back.
             builder.Register<CustomRooms>(Lifetime.Singleton);
