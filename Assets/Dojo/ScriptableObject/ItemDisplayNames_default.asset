@@ -112,7 +112,7 @@ MonoBehaviour:
     missing: 0
   - prefabGuid: 9e02e331cec4590469a3321ee4765acf
     prefabName: default_led_trim_light
-    displayName: Led Rim Ligh
+    displayName: LED Trim Light
     missing: 0
   - prefabGuid: 21220b72ed8b9d242b17ec7a0f3e4ed0
     prefabName: default_light_gray_floor_tile
