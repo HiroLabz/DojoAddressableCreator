@@ -573,29 +573,28 @@ namespace Dojo.Game.Placement
                     // box keeps its own grid centre: rounding its steps put two tiles on one
                     // place, or half over another (Bob's review of creator #40).
                     int across, down;
-                    if (WholeStepsFrom(floorAnchor, spot.Origin, size, out across, out down))
+                    var inLine = WholeStepsFrom(floorAnchor, spot.Origin, size, out across, out down);
+                    var drawn = inLine ? EdgeToEdge(anchorCentre, stepAcross, stepDown, across, down, slabAcross, slabDown) : centre;
+
+                    Rect slabFootprint;
+                    if (!ChooseFloorCentre(centre, inLine, drawn, slab, OverlapsFloor, out centre, out slabFootprint))
                     {
-                        var drawn = EdgeToEdge(anchorCentre, stepAcross, stepDown, across, down, slabAcross, slabDown);
-
-                        if (!OverlapsFloor(SlabRect(drawn, slab)))
-                        {
-                            centre = drawn;
-                        }
+                        return null;
                     }
+
+                    pendingRect = slabFootprint;
                 }
-
-                // Never on top of ground or of a tile this fill has laid; the grid centre is the
-                // fallback, and a spot whose grid centre overlaps too is left empty.
-                var footprint = slabSize.x > 0f && slabSize.y > 0f
-                    ? SlabRect(centre, (spot.Steps & 1) == 1 ? new Vector2(slabSize.y, slabSize.x) : slabSize)
-                    : CellsRect(origin, size);
-
-                if (OverlapsFloor(footprint))
+                else
                 {
-                    return null;
-                }
+                    // No measured slab: its cells, which must not overlap either.
+                    var cells = CellsRect(origin, size);
+                    if (OverlapsFloor(cells))
+                    {
+                        return null;
+                    }
 
-                pendingRect = footprint;
+                    pendingRect = cells;
+                }
             }
             else
             {
@@ -672,6 +671,26 @@ namespace Dojo.Game.Placement
 
         /// <summary>The footprint of the tile being put down, kept once it is placed.</summary>
         Rect pendingRect;
+
+        /// <summary>
+        /// Where a floor tile goes: drawn in edge to edge when it is <paramref name="inLine"/> with
+        /// the first tile and that doesn't overlap, else its <paramref name="gridCentre"/>; false
+        /// when even that would lie over ground or another tile of the fill, so the spot stays
+        /// empty. The one decision TryPlace and the tests share.
+        /// </summary>
+        public static bool ChooseFloorCentre(Vector3 gridCentre, bool inLine, Vector3 drawn, Vector2 slab,
+            System.Func<Rect, bool> overlaps, out Vector3 centre, out Rect footprint)
+        {
+            centre = gridCentre;
+
+            if (inLine && !overlaps(SlabRect(drawn, slab)))
+            {
+                centre = drawn;
+            }
+
+            footprint = SlabRect(centre, slab);
+            return !overlaps(footprint);
+        }
 
         /// <summary>
         /// The whole steps from <paramref name="anchor"/> to <paramref name="origin"/>, in tiles of

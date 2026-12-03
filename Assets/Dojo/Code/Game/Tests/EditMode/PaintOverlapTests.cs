@@ -21,7 +21,7 @@ namespace Dojo.Game.Tests.EditMode
         static Rect CellsRect(Vector2Int origin, Vector2Int size)
             => new Rect(origin.x * Cell, origin.y * Cell, size.x * Cell, size.y * Cell);
 
-        /// <summary>The painter's floor steps, on a plain 0.3m grid: edge to edge only for spots in line with the first.</summary>
+        /// <summary>The painter's floor steps on a plain 0.3m grid, through its own ChooseFloorCentre.</summary>
         static List<Rect> Lay(List<PaintLayout.Spot> spots, Vector2 slab, List<Rect> ground)
         {
             var laid = new List<Rect>();
@@ -45,17 +45,11 @@ namespace Dojo.Game.Tests.EditMode
                 var across = new Vector3(size.x * Cell, 0f, 0f);
                 var down = new Vector3(0f, 0f, size.y * Cell);
 
-                if (InventoryPainter.WholeStepsFrom(anchor, spot.Origin, size, out var a, out var d))
-                {
-                    var drawn = InventoryPainter.EdgeToEdge(anchorCentre, across, down, a, d, slab.x, slab.y);
-                    if (!Hits(InventoryPainter.SlabRect(drawn, slab), laid, ground))
-                    {
-                        centre = drawn;
-                    }
-                }
+                var inLine = InventoryPainter.WholeStepsFrom(anchor, spot.Origin, size, out var a, out var d);
+                var drawn = inLine ? InventoryPainter.EdgeToEdge(anchorCentre, across, down, a, d, slab.x, slab.y) : centre;
 
-                var footprint = InventoryPainter.SlabRect(centre, slab);
-                if (!Hits(footprint, laid, ground))
+                // The painter's own decision, not a copy of it.
+                if (InventoryPainter.ChooseFloorCentre(centre, inLine, drawn, slab, r => Hits(r, laid, ground), out _, out var footprint))
                 {
                     laid.Add(footprint);
                 }
