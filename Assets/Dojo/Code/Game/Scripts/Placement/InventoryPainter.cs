@@ -462,6 +462,12 @@ namespace Dojo.Game.Placement
                 {
                     floorAnchor = Vector2Int.Min(floorAnchor, spot.Origin);
                 }
+
+                // What a tile of this fill must not overlap: the ground already laid on this
+                // floor, and the tiles this fill lays (the ground cells are worked out once, so
+                // they don't see those) (Bob's review of creator #40).
+                laidThisFill.Clear();
+                groundBefore = GroundRects(FloorKey);
             }
 
             var placed = 0;
@@ -562,11 +568,34 @@ namespace Dojo.Game.Placement
                     var slabAcross = Mathf.Abs(stepAcross.x) >= Mathf.Abs(stepAcross.z) ? slab.x : slab.y;
                     var slabDown = Mathf.Abs(stepDown.x) >= Mathf.Abs(stepDown.z) ? slab.x : slab.y;
 
-                    centre = EdgeToEdge(anchorCentre, stepAcross, stepDown,
-                        Mathf.RoundToInt((spot.Origin.x - floorAnchor.x) / (float)size.x),
-                        Mathf.RoundToInt((spot.Origin.y - floorAnchor.y) / (float)size.y),
-                        slabAcross, slabDown);
+                    // Only a spot that lines up with the first tile, a whole number of tiles
+                    // away, is drawn edge to edge. A spot packed around ground already in the
+                    // box keeps its own grid centre: rounding its steps put two tiles on one
+                    // place, or half over another (Bob's review of creator #40).
+                    int across, down;
+                    if (WholeStepsFrom(floorAnchor, spot.Origin, size, out across, out down))
+                    {
+                        var drawn = EdgeToEdge(anchorCentre, stepAcross, stepDown, across, down, slabAcross, slabDown);
+
+                        if (!OverlapsFloor(SlabRect(drawn, slab)))
+                        {
+                            centre = drawn;
+                        }
+                    }
                 }
+
+                // Never on top of ground or of a tile this fill has laid; the grid centre is the
+                // fallback, and a spot whose grid centre overlaps too is left empty.
+                var footprint = slabSize.x > 0f && slabSize.y > 0f
+                    ? SlabRect(centre, (spot.Steps & 1) == 1 ? new Vector2(slabSize.y, slabSize.x) : slabSize)
+                    : CellsRect(origin, size);
+
+                if (OverlapsFloor(footprint))
+                {
+                    return null;
+                }
+
+                pendingRect = footprint;
             }
             else
             {
@@ -626,7 +655,117 @@ namespace Dojo.Game.Placement
 
             piece.SetSupportedBy(null);
             piece.Settle();
+
+            if (isFloor)
+            {
+                laidThisFill.Add(pendingRect);
+            }
+
             return piece;
+        }
+
+        /// <summary>The ground on this floor before the fill, as rectangles on the ground (x, z).</summary>
+        List<Rect> groundBefore = new List<Rect>();
+
+        /// <summary>The tiles this fill has laid so far, as rectangles on the ground (x, z).</summary>
+        readonly List<Rect> laidThisFill = new List<Rect>();
+
+        /// <summary>The footprint of the tile being put down, kept once it is placed.</summary>
+        Rect pendingRect;
+
+        /// <summary>
+        /// The whole steps from <paramref name="anchor"/> to <paramref name="origin"/>, in tiles of
+        /// <paramref name="size"/> cells; false when the spot does not line up with the anchor.
+        /// </summary>
+        public static bool WholeStepsFrom(Vector2Int anchor, Vector2Int origin, Vector2Int size, out int across, out int down)
+        {
+            across = 0;
+            down = 0;
+
+            if (size.x < 1 || size.y < 1)
+            {
+                return false;
+            }
+
+            var dx = origin.x - anchor.x;
+            var dy = origin.y - anchor.y;
+
+            if (dx % size.x != 0 || dy % size.y != 0)
+            {
+                return false;
+            }
+
+            across = dx / size.x;
+            down = dy / size.y;
+            return true;
+        }
+
+        /// <summary>A slab of <paramref name="size"/> (x, z) centred on <paramref name="centre"/>, on the ground.</summary>
+        public static Rect SlabRect(Vector3 centre, Vector2 size)
+            => new Rect(centre.x - size.x / 2f, centre.z - size.y / 2f, size.x, size.y);
+
+        /// <summary>
+        /// How far two footprints may cross before they count as overlapping: room for a slab's
+        /// measured bounds (bevels, trims) and float error between tiles laid edge to edge.
+        /// </summary>
+        public const float OverlapSlack = 0.02f;
+
+        /// <summary>Whether two footprints overlap by more than <paramref name="slack"/>; touching edges don't.</summary>
+        public static bool Overlap(Rect a, Rect b, float slack)
+            => a.xMin < b.xMax - slack && b.xMin < a.xMax - slack
+            && a.yMin < b.yMax - slack && b.yMin < a.yMax - slack;
+
+        /// <summary>Whether a tile at <paramref name="footprint"/> would lie over ground already there or over this fill's tiles.</summary>
+        bool OverlapsFloor(Rect footprint)
+        {
+            var slack = OverlapSlack;
+
+            foreach (var other in laidThisFill)
+            {
+                if (Overlap(footprint, other, slack))
+                {
+                    return true;
+                }
+            }
+
+            foreach (var other in groundBefore)
+            {
+                if (Overlap(footprint, other, slack))
+                {
+                    return true;
+                }
+            }
+
+            return false;
+        }
+
+        /// <summary>The cells a footprint covers, as a rectangle on the ground.</summary>
+        Rect CellsRect(Vector3Int origin, Vector2Int size)
+        {
+            var grid = service.Grid;
+            var a = grid.CellCentre(origin);
+            var b = grid.CellCentre(origin + new Vector3Int(size.x - 1, size.y - 1, 0));
+            var half = grid.CellSize / 2f;
+            return Rect.MinMaxRect(Mathf.Min(a.x, b.x) - half, Mathf.Min(a.z, b.z) - half,
+                Mathf.Max(a.x, b.x) + half, Mathf.Max(a.z, b.z) + half);
+        }
+
+        /// <summary>The floor slabs already on the storey <paramref name="key"/> stands for, as rectangles on the ground.</summary>
+        List<Rect> GroundRects(int key)
+        {
+            var rects = new List<Rect>();
+            var grid = service.Grid;
+            var storey = PlacementGrid.StoreyOfKey(key);
+
+            foreach (var slab in service.FloorBounds)
+            {
+                if (grid.StoreyAt(slab.max.y) == storey)
+                {
+                    rects.Add(Rect.MinMaxRect(slab.min.x, slab.min.z, slab.max.x, slab.max.z));
+                }
+            }
+
+            return rects;
         }
 
         bool AnyGroundIn(Vector3Int origin, Vector2Int size)
