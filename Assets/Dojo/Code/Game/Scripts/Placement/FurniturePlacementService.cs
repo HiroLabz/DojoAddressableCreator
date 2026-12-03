@@ -307,6 +307,9 @@ namespace Dojo.Game.Placement
         /// <summary>How many patches of ground furniture may currently stand on.</summary>
         public int FloorCount => floors.Count;
 
+        /// <summary>The patches of ground themselves, as last refreshed: read-only.</summary>
+        public IReadOnlyList<Bounds> FloorBounds => floors;
+
         /// <summary>
         /// Complains if a placeable piece has been merged into a static batch. Unity welds
         /// batching-static meshes into one shared buffer at load, so moving the transform moves
