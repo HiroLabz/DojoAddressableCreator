@@ -113,6 +113,11 @@ MonoBehaviour:
     kind: 0
     category: 
     animation: 
+  - model: KnowledgeShelf
+    prefabName: default_knowledge_shelf_mvp
+    kind: 1
+    category: drawers
+    animation: 
   - model: LargePresentationWallDisplay
     prefabName: 
     kind: 0

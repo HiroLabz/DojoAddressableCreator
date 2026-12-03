@@ -4032,6 +4032,8 @@ MonoBehaviour:
   floorMaterials:
   - {fileID: 2100000, guid: 17a9fd9bce774b340a5f6db0b559b92c, type: 2}
   - {fileID: 2100000, guid: 56a6ad6f4b5be1a419a81a5bba298c39, type: 2}
+  - {fileID: 2100000, guid: cf0dbde05b209e54787b93f2f43d3649, type: 2}
+  - {fileID: 2100000, guid: a864cb95f169d8943bcf6b9a83836cf3, type: 2}
   reflectedLayers:
     serializedVersion: 2
     m_Bits: 4294967003
@@ -26291,6 +26293,7 @@ MonoBehaviour:
     - default/default_glass_partition
     - default/default_glass_perimeter_railing
     - default/default_hologram_projector
+    - default/default_knowledge_shelf_mvp
     - default/default_large_presentation_display
     - default/default_led_trim_light
     - default/default_light_gray_floor_tile
@@ -26332,6 +26335,8 @@ MonoBehaviour:
     - default/Rooms/default_room_mvp_recruitment
     - default/Rooms/default_room_mvp_research
     - default/Rooms/default_room_mvp_sales
+    - default/default_light_gray_floor_tile_emissive_straight
+    - default/default_light_gray_floor_tile_emissive_curve
     retired: []
 --- !u!4 &1510082292
 Transform:
