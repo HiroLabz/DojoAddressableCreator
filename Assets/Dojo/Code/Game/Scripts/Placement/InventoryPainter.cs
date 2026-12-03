@@ -369,6 +369,9 @@ namespace Dojo.Game.Placement
             {
                 painter.PreviewInto(previewCells);
                 spots = Layout(previewCells);
+                ghostCentres = isFloor
+                    ? PlanFloor(spots.GetRange(0, Mathf.Min(spots.Count, MostPieces)), GroundRects(FloorKey))
+                    : new Vector3[0];
                 spotsRevision = painter.Revision;
                 spotsTurns = Turns;
                 spotsFloor = viewed;
@@ -457,17 +460,15 @@ namespace Dojo.Game.Placement
 
             if (isFloor && wanted.Count > 0)
             {
-                floorAnchor = wanted[0].Origin;
-                foreach (var spot in wanted)
-                {
-                    floorAnchor = Vector2Int.Min(floorAnchor, spot.Origin);
-                }
-
                 // What a tile of this fill must not overlap: the ground already laid on this
                 // floor, and the tiles this fill lays (the ground cells are worked out once, so
                 // they don't see those) (Bob's review of creator #40).
                 laidThisFill.Clear();
                 groundBefore = GroundRects(FloorKey);
+
+                // Where every tile goes, worked out for the whole fill before any is laid, so a
+                // tile drawn in can't take a place a later spot needs (Bob's review of #256).
+                floorCentres = PlanFloor(wanted, groundBefore);
             }
 
             var placed = 0;
@@ -475,9 +476,9 @@ namespace Dojo.Game.Placement
             var anyWall = false;
             var anyChair = false;
 
-            foreach (var spot in wanted)
+            for (var i = 0; i < wanted.Count; i++)
             {
-                var piece = TryPlace(spot);
+                var piece = TryPlace(wanted[i], i);
 
                 if (piece == null)
                 {
@@ -536,7 +537,7 @@ namespace Dojo.Game.Placement
         /// Puts one copy down at <paramref name="spot"/> as a piece from the drawer is put down, or
         /// returns null and changes nothing when the spot is in the way.
         /// </summary>
-        FurniturePiece TryPlace(PaintLayout.Spot spot)
+        FurniturePiece TryPlace(PaintLayout.Spot spot, int index)
         {
             var grid = service.Grid;
             var origin = new Vector3Int(spot.Origin.x, spot.Origin.y, FloorKey);
@@ -555,29 +556,12 @@ namespace Dojo.Game.Placement
                 // Floors keep their own height, as one dragged from the drawer does.
                 height = storeys != null ? storeys.ViewedBase : centre.y;
 
-                if (slabSize.x > 0f && slabSize.y > 0f && size.x > 0 && size.y > 0)
+                if (HasSlab(size) && index < floorCentres.Length)
                 {
-                    var anchor = new Vector3Int(floorAnchor.x, floorAnchor.y, FloorKey);
-                    var anchorCentre = grid.CentreOf(anchor, size);
-                    var stepAcross = grid.CentreOf(anchor + new Vector3Int(size.x, 0, 0), size) - anchorCentre;
-                    var stepDown = grid.CentreOf(anchor + new Vector3Int(0, size.y, 0), size) - anchorCentre;
-                    var turned = (spot.Steps & 1) == 1;
-                    var slab = turned ? new Vector2(slabSize.y, slabSize.x) : slabSize;
-
-                    // Which of the slab's sides lies along each step, in the world.
-                    var slabAcross = Mathf.Abs(stepAcross.x) >= Mathf.Abs(stepAcross.z) ? slab.x : slab.y;
-                    var slabDown = Mathf.Abs(stepDown.x) >= Mathf.Abs(stepDown.z) ? slab.x : slab.y;
-
-                    // Only a spot that lines up with the first tile, a whole number of tiles
-                    // away, is drawn edge to edge. A spot packed around ground already in the
-                    // box keeps its own grid centre: rounding its steps put two tiles on one
-                    // place, or half over another (Bob's review of creator #40).
-                    int across, down;
-                    var inLine = WholeStepsFrom(floorAnchor, spot.Origin, size, out across, out down);
-                    var drawn = inLine ? EdgeToEdge(anchorCentre, stepAcross, stepDown, across, down, slabAcross, slabDown) : centre;
-
-                    Rect slabFootprint;
-                    if (!ChooseFloorCentre(centre, inLine, drawn, slab, OverlapsFloor, out centre, out slabFootprint))
+                    // Where the plan put it; the check against what is down is only a guard.
+                    centre = floorCentres[index];
+                    var slabFootprint = SlabRect(centre, SlabOf(spot));
+                    if (OverlapsFloor(slabFootprint))
                     {
                         return null;
                     }
@@ -672,24 +656,138 @@ namespace Dojo.Game.Placement
         /// <summary>The footprint of the tile being put down, kept once it is placed.</summary>
         Rect pendingRect;
 
-        /// <summary>
-        /// Where a floor tile goes: drawn in edge to edge when it is <paramref name="inLine"/> with
-        /// the first tile and that doesn't overlap, else its <paramref name="gridCentre"/>; false
-        /// when even that would lie over ground or another tile of the fill, so the spot stays
-        /// empty. The one decision TryPlace and the tests share.
-        /// </summary>
-        public static bool ChooseFloorCentre(Vector3 gridCentre, bool inLine, Vector3 drawn, Vector2 slab,
-            System.Func<Rect, bool> overlaps, out Vector3 centre, out Rect footprint)
-        {
-            centre = gridCentre;
+        /// <summary>The planned tile centres of the fill being laid, one per spot.</summary>
+        Vector3[] floorCentres = new Vector3[0];
 
-            if (inLine && !overlaps(SlabRect(drawn, slab)))
+        /// <summary>The planned tile centres of the spots the ghosts show, one per spot.</summary>
+        Vector3[] ghostCentres = new Vector3[0];
+
+        bool HasSlab(Vector2Int size) => slabSize.x > 0f && slabSize.y > 0f && size.x > 0 && size.y > 0;
+
+        /// <summary>The slab's width and depth as <paramref name="spot"/> is turned.</summary>
+        Vector2 SlabOf(PaintLayout.Spot spot)
+            => (spot.Steps & 1) == 1 ? new Vector2(slabSize.y, slabSize.x) : slabSize;
+
+        /// <summary>
+        /// Where each floor tile of <paramref name="list"/> goes (see <see cref="PlanFloorCentres"/>),
+        /// with the fill's lowest corner as the anchor the tiles in line with it are drawn from.
+        /// </summary>
+        Vector3[] PlanFloor(List<PaintLayout.Spot> list, List<Rect> ground)
+        {
+            var count = list.Count;
+            var grids = new Vector3[count];
+            var drawn = new Vector3?[count];
+            var slabs = new Vector2[count];
+
+            if (count == 0)
             {
-                centre = drawn;
+                return grids;
             }
 
-            footprint = SlabRect(centre, slab);
-            return !overlaps(footprint);
+            var grid = service.Grid;
+            var key = FloorKey;
+            var anchorCell = list[0].Origin;
+            foreach (var spot in list)
+            {
+                anchorCell = Vector2Int.Min(anchorCell, spot.Origin);
+            }
+
+            for (var i = 0; i < count; i++)
+            {
+                var spot = list[i];
+                var size = spot.Size;
+                grids[i] = grid.CentreOf(new Vector3Int(spot.Origin.x, spot.Origin.y, key), size);
+
+                if (!HasSlab(size))
+                {
+                    continue;   // no measured slab: its cells, at the grid centre
+                }
+
+                var anchor = new Vector3Int(anchorCell.x, anchorCell.y, key);
+                var anchorCentre = grid.CentreOf(anchor, size);
+                var stepAcross = grid.CentreOf(anchor + new Vector3Int(size.x, 0, 0), size) - anchorCentre;
+                var stepDown = grid.CentreOf(anchor + new Vector3Int(0, size.y, 0), size) - anchorCentre;
+                var slab = SlabOf(spot);
+                slabs[i] = slab;
+
+                // Which of the slab's sides lies along each step, in the world.
+                var slabAcross = Mathf.Abs(stepAcross.x) >= Mathf.Abs(stepAcross.z) ? slab.x : slab.y;
+                var slabDown = Mathf.Abs(stepDown.x) >= Mathf.Abs(stepDown.z) ? slab.x : slab.y;
+
+                int across, down;
+                if (WholeStepsFrom(anchorCell, spot.Origin, size, out across, out down))
+                {
+                    drawn[i] = EdgeToEdge(anchorCentre, stepAcross, stepDown, across, down, slabAcross, slabDown);
+                }
+            }
+
+            return PlanFloorCentres(grids, drawn, slabs, r =>
+            {
+                foreach (var other in ground)
+                {
+                    if (Overlap(r, other, OverlapSlack))
+                    {
+                        return true;
+                    }
+                }
+
+                return false;
+            });
+        }
+
+        /// <summary>
+        /// Where each tile of a floor fill goes, worked out for the whole fill before any is laid.
+        /// A spot in line with the fill's first tile, a whole number of tiles away, is drawn in
+        /// edge to edge (<paramref name="drawn"/>); any other spot keeps its
+        /// <paramref name="gridCentres"/> entry, inside its own cells. A drawn tile that would lie
+        /// over <paramref name="overGround"/> or over a tile kept at its grid centre goes back to
+        /// its own grid centre too, and that one is checked in turn until nothing changes. So no
+        /// two tiles overlap and every spot gets its tile: a drawn tile no longer pushes a later
+        /// spot out (Bob's review of #256: the office slab left a hole with a stepped brush). The
+        /// one plan TryPlace, the ghosts and the tests share.
+        /// </summary>
+        public static Vector3[] PlanFloorCentres(IList<Vector3> gridCentres, IList<Vector3?> drawn, IList<Vector2> slabs,
+            System.Func<Rect, bool> overGround)
+        {
+            var count = gridCentres.Count;
+            var centres = new Vector3[count];
+            var isDrawn = new bool[count];
+            var kept = new Queue<int>();
+
+            for (var i = 0; i < count; i++)
+            {
+                centres[i] = gridCentres[i];
+
+                if (drawn[i].HasValue && !overGround(SlabRect(drawn[i].Value, slabs[i])))
+                {
+                    centres[i] = drawn[i].Value;
+                    isDrawn[i] = true;
+                }
+                else
+                {
+                    kept.Enqueue(i);
+                }
+            }
+
+            // Drawn tiles meet edge to edge and kept ones stay in their own cells, so only a drawn
+            // tile over a kept one can overlap. Each one sent back is kept, and checked in turn.
+            while (kept.Count > 0)
+            {
+                var k = kept.Dequeue();
+                var keptRect = SlabRect(centres[k], slabs[k]);
+
+                for (var j = 0; j < count; j++)
+                {
+                    if (isDrawn[j] && Overlap(SlabRect(centres[j], slabs[j]), keptRect, OverlapSlack))
+                    {
+                        isDrawn[j] = false;
+                        centres[j] = gridCentres[j];
+                        kept.Enqueue(j);
+                    }
+                }
+            }
+
+            return centres;
         }
 
         /// <summary>
@@ -949,9 +1047,6 @@ namespace Dojo.Game.Placement
         /// <summary>The floor slab's measured width and depth, unturned; zero for anything else.</summary>
         Vector2 slabSize;
 
-        /// <summary>The fill's lowest-corner spot, that floor tiles are laid out from edge to edge.</summary>
-        Vector2Int floorAnchor;
-
         /// <summary>
         /// Where a floor tile goes so that it meets the tiles before it edge to edge: the grid's
         /// centre for the spot, drawn back towards the fill's first tile by what the footprint's
@@ -991,6 +1086,7 @@ namespace Dojo.Game.Placement
             ghost.Clear();
             slabSize = Vector2.zero;
             spots = new List<PaintLayout.Spot>();
+            ghostCentres = new Vector3[0];
             previewCells.Clear();
             Turns = 0;
             Forget();
@@ -1011,7 +1107,9 @@ namespace Dojo.Game.Placement
             {
                 var spot = spots[s];
                 var origin = new Vector3Int(spot.Origin.x, spot.Origin.y, key);
-                var centre = grid.CentreOf(origin, spot.Size);
+
+                // A floor's ghost stands where its tile will land (Bob's review of #256).
+                var centre = isFloor && s < ghostCentres.Length ? ghostCentres[s] : grid.CentreOf(origin, spot.Size);
 
                 float top;
                 var height = isFloor

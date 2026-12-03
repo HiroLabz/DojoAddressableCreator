@@ -15,14 +15,17 @@ namespace Dojo.Game.Tests.EditMode
     {
         const float Cell = 0.3f;
 
-        static Vector3 GridCentre(Vector2Int origin, Vector2Int size)
-            => new Vector3((origin.x + size.x / 2f) * Cell, 0f, (origin.y + size.y / 2f) * Cell);
+        static Vector3 GridCentre(Vector2Int origin, Vector2Int size, float cell = Cell)
+            => new Vector3((origin.x + size.x / 2f) * cell, 0f, (origin.y + size.y / 2f) * cell);
 
-        static Rect CellsRect(Vector2Int origin, Vector2Int size)
-            => new Rect(origin.x * Cell, origin.y * Cell, size.x * Cell, size.y * Cell);
+        static Rect CellsRect(Vector2Int origin, Vector2Int size, float cell = Cell)
+            => new Rect(origin.x * cell, origin.y * cell, size.x * cell, size.y * cell);
 
-        /// <summary>The painter's floor steps on a plain 0.3m grid, through its own ChooseFloorCentre.</summary>
-        static List<Rect> Lay(List<PaintLayout.Spot> spots, Vector2 slab, List<Rect> ground)
+        /// <summary>
+        /// The painter's floor fill on a plain grid: its own plan (PlanFloorCentres), then each tile
+        /// laid unless it would overlap what is down, as TryPlace's guard does.
+        /// </summary>
+        static List<Rect> Lay(List<PaintLayout.Spot> spots, Vector2 slab, List<Rect> ground, float cell = Cell)
         {
             var laid = new List<Rect>();
 
@@ -37,19 +40,31 @@ namespace Dojo.Game.Tests.EditMode
                 anchor = Vector2Int.Min(anchor, spot.Origin);
             }
 
-            foreach (var spot in spots)
+            var grids = new Vector3[spots.Count];
+            var drawn = new Vector3?[spots.Count];
+            var slabs = new Vector2[spots.Count];
+
+            for (var i = 0; i < spots.Count; i++)
             {
-                var size = spot.Size;
-                var centre = GridCentre(spot.Origin, size);
-                var anchorCentre = GridCentre(anchor, size);
-                var across = new Vector3(size.x * Cell, 0f, 0f);
-                var down = new Vector3(0f, 0f, size.y * Cell);
+                var size = spots[i].Size;
+                grids[i] = GridCentre(spots[i].Origin, size, cell);
+                slabs[i] = slab;
+                var across = new Vector3(size.x * cell, 0f, 0f);
+                var down = new Vector3(0f, 0f, size.y * cell);
 
-                var inLine = InventoryPainter.WholeStepsFrom(anchor, spot.Origin, size, out var a, out var d);
-                var drawn = inLine ? InventoryPainter.EdgeToEdge(anchorCentre, across, down, a, d, slab.x, slab.y) : centre;
+                if (InventoryPainter.WholeStepsFrom(anchor, spots[i].Origin, size, out var a, out var d))
+                {
+                    drawn[i] = InventoryPainter.EdgeToEdge(GridCentre(anchor, size, cell), across, down, a, d, slab.x, slab.y);
+                }
+            }
 
-                // The painter's own decision, not a copy of it.
-                if (InventoryPainter.ChooseFloorCentre(centre, inLine, drawn, slab, r => Hits(r, laid, ground), out _, out var footprint))
+            // The painter's own plan, not a copy of it.
+            var centres = InventoryPainter.PlanFloorCentres(grids, drawn, slabs, r => Hits(r, new List<Rect>(), ground));
+
+            foreach (var centre in centres)
+            {
+                var footprint = InventoryPainter.SlabRect(centre, slab);
+                if (!Hits(footprint, laid, ground))
                 {
                     laid.Add(footprint);
                 }
@@ -85,6 +100,26 @@ namespace Dojo.Game.Tests.EditMode
             }
 
             return PaintLayout.Pack(cells, tile, 0, c => groundCells.Contains(c));
+        }
+
+        /// <summary>Bob's stepped brush: row 0 over x <paramref name="firstRowFrom"/>..<paramref name="to"/>, rows 1..<paramref name="lastRow"/> over x 0..<paramref name="to"/>.</summary>
+        static List<PaintLayout.Spot> PackStepped(int firstRowFrom, int to, int lastRow, Vector2Int tile)
+        {
+            var cells = new List<Vector2Int>();
+            for (var x = firstRowFrom; x <= to; x++)
+            {
+                cells.Add(new Vector2Int(x, 0));
+            }
+
+            for (var y = 1; y <= lastRow; y++)
+            {
+                for (var x = 0; x <= to; x++)
+                {
+                    cells.Add(new Vector2Int(x, y));
+                }
+            }
+
+            return PaintLayout.Pack(cells, tile, 0, c => false);
         }
 
         static void AssertNoOverlap(List<Rect> laid, List<Rect> ground)
@@ -149,7 +184,63 @@ namespace Dojo.Game.Tests.EditMode
             var laid = Lay(spots, new Vector2(4.89f, 4.89f), ground);
 
             AssertNoOverlap(laid, ground);
-            Assert.Greater(laid.Count, 4, "the rest of the row is still filled");
+            Assert.AreEqual(spots.Count, laid.Count, "every packed spot gets its tile");
+        }
+
+        /// <remarks>
+        /// Bob's review of #256: the anchor (0,0) has no tile; (34,0) drawn in reached into
+        /// (17,1)'s cells, which then overlapped it, was refused, and left a hole.
+        /// </remarks>
+        [Test]
+        public void TheOfficeSlab_SteppedBrush_EverySpotGetsItsTile()
+        {
+            var tile = new Vector2Int(17, 17);
+            var spots = PackStepped(34, 50, 21, tile);
+            var ground = new List<Rect>();
+
+            var laid = Lay(spots, new Vector2(4.89f, 4.89f), ground);
+
+            AssertNoOverlap(laid, ground);
+            Assert.AreEqual(spots.Count, laid.Count, "no hole where Pack had a spot");
+        }
+
+        [Test]
+        public void TheOfficeSlab_On20CellsOf25cm_SteppedBrush_EverySpotGetsItsTile()
+        {
+            const float cell = 0.25f;
+            var tile = new Vector2Int(20, 20);
+            var spots = PackStepped(40, 59, 25, tile);
+            var ground = new List<Rect>();
+
+            var laid = Lay(spots, new Vector2(4.89f, 4.89f), ground, cell);
+
+            AssertNoOverlap(laid, ground);
+            Assert.AreEqual(spots.Count, laid.Count, "no hole where Pack had a spot");
+        }
+
+        [Test]
+        public void TheOfficeSlab_PlainBox_StillMeetsEdgeToEdge()
+        {
+            var tile = new Vector2Int(17, 17);
+            var spots = Pack(0, 67, 34, tile, new RectInt(0, 0, 0, 0));
+            var ground = new List<Rect>();
+
+            var laid = Lay(spots, new Vector2(4.89f, 4.89f), ground);
+
+            AssertNoOverlap(laid, ground);
+            Assert.AreEqual(spots.Count, laid.Count);
+
+            // Each tile's right neighbour starts where it ends: no 21cm seams.
+            foreach (var a in laid)
+            {
+                foreach (var b in laid)
+                {
+                    if (Mathf.Abs(a.yMin - b.yMin) < 0.001f && b.xMin > a.xMin && b.xMin - a.xMax < 1f)
+                    {
+                        Assert.AreEqual(a.xMax, b.xMin, 0.001f, "seam between " + a + " and " + b);
+                    }
+                }
+            }
         }
 
         [Test]
