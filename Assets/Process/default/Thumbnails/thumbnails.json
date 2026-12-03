@@ -258,6 +258,17 @@
             "pack": "default"
         },
         {
+            "prefabId": "38aa6384204b44d4b9ad75d1fdd9e69b",
+            "prefabName": "default_knowledge_shelf_mvp",
+            "prefabPath": "Assets/Process/default/Prefabs/default_knowledge_shelf_mvp.prefab",
+            "prefabResource": "default/default_knowledge_shelf_mvp",
+            "thumbnailId": "d5fbc6e3fd6bd81448c28d09bee82683",
+            "thumbnailFile": "default_knowledge_shelf_mvp.png",
+            "thumbnailPath": "Assets/Process/default/Thumbnails/default_knowledge_shelf_mvp.png",
+            "thumbnailResource": "default/Thumbnails/default_knowledge_shelf_mvp",
+            "pack": "default"
+        },
+        {
             "prefabId": "244bf12a8469cd4479fdfd498b3e80bf",
             "prefabName": "default_large_presentation_display",
             "prefabPath": "Assets/Process/default/Prefabs/default_large_presentation_display.prefab",
@@ -288,6 +299,28 @@
             "thumbnailFile": "default_light_gray_floor_tile.png",
             "thumbnailPath": "Assets/Process/default/Thumbnails/default_light_gray_floor_tile.png",
             "thumbnailResource": "default/Thumbnails/default_light_gray_floor_tile",
+            "pack": "default"
+        },
+        {
+            "prefabId": "5e8471a5a3981fa4dbe0f207d3c83200",
+            "prefabName": "default_light_gray_floor_tile_emissive_curve",
+            "prefabPath": "Assets/Process/default/Prefabs/default_light_gray_floor_tile_emissive_curve.prefab",
+            "prefabResource": "default/default_light_gray_floor_tile_emissive_curve",
+            "thumbnailId": "b382e166f25d66a4eaefddd97e2e42b0",
+            "thumbnailFile": "default_light_gray_floor_tile_emissive_curve.png",
+            "thumbnailPath": "Assets/Process/default/Thumbnails/default_light_gray_floor_tile_emissive_curve.png",
+            "thumbnailResource": "default/Thumbnails/default_light_gray_floor_tile_emissive_curve",
+            "pack": "default"
+        },
+        {
+            "prefabId": "14a06bae3f4b0874890a9de0592a3dc7",
+            "prefabName": "default_light_gray_floor_tile_emissive_straight",
+            "prefabPath": "Assets/Process/default/Prefabs/default_light_gray_floor_tile_emissive_straight.prefab",
+            "prefabResource": "default/default_light_gray_floor_tile_emissive_straight",
+            "thumbnailId": "6c5ed2a8d7301644687ca35b09a70cfc",
+            "thumbnailFile": "default_light_gray_floor_tile_emissive_straight.png",
+            "thumbnailPath": "Assets/Process/default/Thumbnails/default_light_gray_floor_tile_emissive_straight.png",
+            "thumbnailResource": "default/Thumbnails/default_light_gray_floor_tile_emissive_straight",
             "pack": "default"
         },
         {

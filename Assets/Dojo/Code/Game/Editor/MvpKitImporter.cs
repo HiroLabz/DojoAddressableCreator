@@ -280,7 +280,16 @@ namespace Dojo.Game.Editor
         /// content keeps them.
         /// </para>
         /// </summary>
-        static readonly string[] Borrowed = { };
+        /// <para>
+        /// 2 Dec: the emissive light grey floor tiles (straight and curve), variants of the kit's
+        /// tile made by hand (their own prefab and material, no model of their own), so they are not
+        /// among the kit's pieces.
+        /// </para>
+        static readonly string[] Borrowed =
+        {
+            "default/default_light_gray_floor_tile_emissive_straight",
+            "default/default_light_gray_floor_tile_emissive_curve",
+        };
 
         /// <summary>The prefab name for a model: default_ and the model name in snake case.</summary>
         public static string PrefabName(string model)

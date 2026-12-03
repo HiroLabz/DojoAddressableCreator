@@ -675,12 +675,51 @@
             "data": ""
         },
         {
+            "id": "default.defaultknowledgeshelfmvp",
+            "category": "drawers",
+            "name": "default_knowledge_shelf_mvp",
+            "address": "default/default_knowledge_shelf_mvp",
+            "icon": "default/Thumbnails/default_knowledge_shelf_mvp",
+            "target": "",
+            "footprint": {
+                "x": 0,
+                "y": 0
+            },
+            "data": ""
+        },
+        {
             "id": "default.defaultbaseplatform",
             "category": "floors",
             "name": "default_base_platform",
             "displayName": "Floor 1",
             "address": "default/default_base_platform",
             "icon": "default/Thumbnails/default_base_platform",
+            "target": "",
+            "footprint": {
+                "x": 0,
+                "y": 0
+            },
+            "data": ""
+        },
+        {
+            "id": "default.defaultlightgrayfloortileemissivestraight",
+            "category": "floors",
+            "name": "Light Gray Floor Tile - Emissive Straight",
+            "address": "default/default_light_gray_floor_tile_emissive_straight",
+            "icon": "default/Thumbnails/default_light_gray_floor_tile_emissive_straight",
+            "target": "",
+            "footprint": {
+                "x": 0,
+                "y": 0
+            },
+            "data": ""
+        },
+        {
+            "id": "default.defaultlightgrayfloortileemissivecurve",
+            "category": "floors",
+            "name": "Light Gray Floor Tile - Emissive Curve",
+            "address": "default/default_light_gray_floor_tile_emissive_curve",
+            "icon": "default/Thumbnails/default_light_gray_floor_tile_emissive_curve",
             "target": "",
             "footprint": {
                 "x": 0,
