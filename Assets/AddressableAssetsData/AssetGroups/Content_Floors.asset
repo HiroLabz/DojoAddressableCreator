@@ -15,8 +15,104 @@ MonoBehaviour:
   m_GroupName: Content_Floors
   m_GUID: e55f3979d775a724fa887c03cc9dcef6
   m_SerializeEntries:
+  - m_GUID: 0da22b8308d368c42ac3c81fb6fdc7ea
+    m_Address: default/Floors/Thumbnails/floor_layout_03
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - default
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 1bae7c500e79379499ee7f57348f121e
+    m_Address: default/Floors/default_floor_layout_03
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - default
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 305e056f97e4e9a4380fc07a9fdb99e1
+    m_Address: default/Floors/default_floor_layout_04
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - default
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 3381efe8afd991845ba1f8285ca47b59
     m_Address: default/Floors/default_floor_example
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - default
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 3ac514307f26b22489e38a478ef8d143
+    m_Address: default/Floors/Thumbnails/floor_layout_07
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - default
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 6874769eb0931774ab767b587b8a88e5
+    m_Address: default/Floors/default_floor_layout_09
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - default
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 6b56dc5d05351564eaa303e82b92f97e
+    m_Address: default/Floors/Thumbnails/floor_layout_09
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - default
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 71f5622ef0cd9ef4290cf6f2708fc1bf
+    m_Address: default/Floors/Thumbnails/floor_layout_10
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - default
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 7289117e39491844293e92f3b096a3f6
+    m_Address: default/Floors/Thumbnails/floor_layout_01
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - default
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 745f0fd6c3ea5174ba0b0328de027914
+    m_Address: default/Floors/default_floor_layout_08
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - default
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 74892550519743a4ba3d1a9d18864397
+    m_Address: default/Floors/default_floor_layout_06
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - default
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 7ed3f0c2a143a4843b049819a5464b04
+    m_Address: default/Floors/default_floor_layout_05
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - default
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 8ae1441f62d63d94694086506e3c61d2
+    m_Address: default/Floors/default_floor_layout_10
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - default
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 8ecb7bd97b680c845a0e48019f3f1101
+    m_Address: default/Floors/Thumbnails/floor_layout_08
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - default
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 9139eb8d4de9b1a43bd475ee9249f5e8
+    m_Address: default/Floors/default_floor_layout_01
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - default
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 927bf53b01dd5dd46921482c7a596684
+    m_Address: default/Floors/Thumbnails/floor_layout_02
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - default
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: aa99d0e8997fb634e9b5ff19c100176a
+    m_Address: default/Floors/default_floor_layout_02
     m_ReadOnly: 0
     m_SerializedLabels:
     - default
@@ -27,8 +123,32 @@ MonoBehaviour:
     m_SerializedLabels:
     - default
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: c48bc5589b9b2414fa5a3e08eb53db03
+    m_Address: default/Floors/Thumbnails/floor_layout_05
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - default
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: d812f7471672a44418fff44f0ca8ff4e
+    m_Address: default/Floors/default_floor_layout_07
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - default
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: db0495503c3ad0243b0a9a984097a820
+    m_Address: default/Floors/Thumbnails/floor_layout_06
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - default
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: def150b283155b149beb99ce49ed638d
     m_Address: default/Floors/Thumbnails/floor_example
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - default
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: f95e54860892acf4987a27bfead2661f
+    m_Address: default/Floors/Thumbnails/floor_layout_04
     m_ReadOnly: 0
     m_SerializedLabels:
     - default
