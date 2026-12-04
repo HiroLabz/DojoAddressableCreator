@@ -5,6 +5,66 @@
             "address": "default/Floors/default_floor_example",
             "icon": "default/Floors/Thumbnails/floor_example",
             "tag": "default"
+        },
+        {
+            "name": "Floor Layout 01",
+            "address": "default/Floors/default_floor_layout_01",
+            "icon": "default/Floors/Thumbnails/floor_layout_01",
+            "tag": "promoted"
+        },
+        {
+            "name": "Floor Layout 02",
+            "address": "default/Floors/default_floor_layout_02",
+            "icon": "default/Floors/Thumbnails/floor_layout_02",
+            "tag": "promoted"
+        },
+        {
+            "name": "Floor Layout 03",
+            "address": "default/Floors/default_floor_layout_03",
+            "icon": "default/Floors/Thumbnails/floor_layout_03",
+            "tag": "promoted"
+        },
+        {
+            "name": "Floor Layout 04",
+            "address": "default/Floors/default_floor_layout_04",
+            "icon": "default/Floors/Thumbnails/floor_layout_04",
+            "tag": "promoted"
+        },
+        {
+            "name": "Floor Layout 05",
+            "address": "default/Floors/default_floor_layout_05",
+            "icon": "default/Floors/Thumbnails/floor_layout_05",
+            "tag": "promoted"
+        },
+        {
+            "name": "Floor Layout 06",
+            "address": "default/Floors/default_floor_layout_06",
+            "icon": "default/Floors/Thumbnails/floor_layout_06",
+            "tag": "promoted"
+        },
+        {
+            "name": "Floor Layout 07",
+            "address": "default/Floors/default_floor_layout_07",
+            "icon": "default/Floors/Thumbnails/floor_layout_07",
+            "tag": "promoted"
+        },
+        {
+            "name": "Floor Layout 08",
+            "address": "default/Floors/default_floor_layout_08",
+            "icon": "default/Floors/Thumbnails/floor_layout_08",
+            "tag": "promoted"
+        },
+        {
+            "name": "Floor Layout 09",
+            "address": "default/Floors/default_floor_layout_09",
+            "icon": "default/Floors/Thumbnails/floor_layout_09",
+            "tag": "promoted"
+        },
+        {
+            "name": "Floor Layout 10",
+            "address": "default/Floors/default_floor_layout_10",
+            "icon": "default/Floors/Thumbnails/floor_layout_10",
+            "tag": "promoted"
         }
     ]
 }
