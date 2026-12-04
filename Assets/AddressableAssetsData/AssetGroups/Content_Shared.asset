@@ -260,12 +260,6 @@ MonoBehaviour:
     m_SerializedLabels:
     - default
     FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 6619c5fce8425a846a4825737adcea45
-    m_Address: default/Textures/default_superComputer_2_normal
-    m_ReadOnly: 0
-    m_SerializedLabels:
-    - default
-    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 66fd20be7ff53f74a913e6ce763771e1
     m_Address: default/Materials/mvp_KnowledgeShelf_KnowledgeShelfDisplay
     m_ReadOnly: 0
