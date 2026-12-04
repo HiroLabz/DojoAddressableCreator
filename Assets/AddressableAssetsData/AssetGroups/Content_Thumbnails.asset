@@ -177,6 +177,12 @@ MonoBehaviour:
     m_SerializedLabels:
     - strawberry
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 81632845519279a4497c95fc789b341e
+    m_Address: default/Thumbnails/default_straight_wall_panel
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - default
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 8165e0db457b7684392e3c36980fd1db
     m_Address: default/Thumbnails/default_light_gray_floor_tile
     m_ReadOnly: 0
