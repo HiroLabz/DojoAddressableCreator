@@ -1,6 +1,6 @@
 # World builder guide
 
-How to build the default world and add new pieces to the MVP kit in DojoAddressableCreator. Everything is in one window: **Tools ▸ Dojo ▸ Content ▸ Builder (World, Assets, Rooms)**.
+How to build the default world and add new pieces to the MVP kit in DojoAddressableCreator. Everything is in one window: **Tools ▸ Dojo ▸ Content ▸ Builder (World, Assets, Rooms, Floors)**.
 
 ## The rules
 The game enforces these while you build, and **Check rules** looks for them before a world becomes the default.
@@ -63,3 +63,24 @@ A model whose materials aren't in the kit gets a material made from its own text
 3. Press **Promote** to make it part of the pack. It ships with the content and appears in RuntimeMVP's inventory.
 
 **Generate room thumbnails** and **Check room openings** are on the same tab.
+
+## Floor plans
+A floor plan (a "floor layout" in the code) is a whole floor shipped in the pack, built on the Rooms system: a one-floor world file in `Assets/Process/default/Floors`, the same shape as a room file. The pack's plans are `default_floor_<name>.json`, listed in `floors.json` in the order the panel shows them, with a thumbnail at `Thumbnails/floor_<name>.png`; they build into their own `Content_Floors` group when the Addressable Generator runs on the pack.
+
+1. Builder ▸ **Floors** tab lists the pack's layouts and warns when `floors.json` does not match the files.
+2. **Generate floor thumbnails** renders every layout's picture from its file (no prefab is needed).
+3. A layout made in the floor editor is `floor_<name>.json`; **Promote** puts it in the pack and on the list.
+
+### Making a floor plan in Play
+4. Inventory ▸ **FLOOR** ▸ the **FLOOR PLANS** side of the switch at the top ▸ **+ CREATE FLOOR PLAN**: the world is kept and a blank floor takes its place, with an amber frame of 8 × 6 tiles drawn on it. **SIZE** opens the strip that steps the frame's columns and rows (4 to 24). The frame follows what you lay: it centres itself on your floor tiles, so it measures the plan's size, not where on the blank floor you built it.
+5. Lay the floor out from the other tabs, the Rooms tab included: a room placed here is saved as a room, so it comes back as one. The FLOOR tab shows tiles only meanwhile.
+6. **SAVE FLOOR PLAN** asks for a name. Pieces outside the frame are counted and, if you agree, dropped. **CANCEL** throws it away and brings the world back. **CLEAR** empties the floor.
+7. The card shows the plan with its thumbnail and size in tiles. **EDIT** opens it again; **DELETE** and **PROMOTE** are the same as a room's.
+
+### Laying a floor plan on a floor
+8. Inventory ▸ **FLOOR** ▸ **FLOOR PLANS**, click a card: the plan follows the cursor as a translucent green ghost, snapped to the grid and lined up with the floor's tiles; it turns red where it may not go. Scroll or middle-click turns it; right-click or Esc puts it back. A left click lays it.
+9. A floor plan is laid on open ground only: where any of its tiles would lie on floor already there, the footprint turns red and the click does nothing. On open ground it is never refused: whatever is already there stays exactly where it is, a piece of the plan whose spot is taken is left out (the ghost hides it, and the panel counts them), and the rest is laid. Rooms inside a plan come back as rooms.
+
+**Naming:** "floor plan" was settled on 26 Nov (Bob and Jacob): FLOORS next to FLOOR read alike, and LAYOUTS clashed with "room layout". The plans live inside the FLOOR tab behind the TILES | FLOOR PLANS switch rather than on a tab of their own. The code keeps the word "layout".
+
+The floor plan editor and the FLOOR tab's switch are built into RuntimeMVP by **Tools ▸ Dojo ▸ Build Floor Editor**, from the room editor's own objects. The plan is in `Documentation/Tasks/Floor-Creator-Notes.md`; the game's own floor creator is ClickUp 14ze67xgf0x.

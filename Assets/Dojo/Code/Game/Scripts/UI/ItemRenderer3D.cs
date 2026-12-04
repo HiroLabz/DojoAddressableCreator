@@ -73,6 +73,7 @@ namespace Dojo.Game.UI
         [SerializeField] Color highlightColour = new Color(0.35f, 1f, 0.55f, 1f);
 
         PlacementController placement;
+        InventoryPainter paint;
         ScrollRect scroller;
 
         /// <summary>Receives the controller a placement gesture is handed to.</summary>
@@ -85,6 +86,19 @@ namespace Dojo.Game.UI
         public void Construct(PlacementController controller)
         {
             this.placement = controller;
+        }
+
+        /// <summary>
+        /// Receives the painter a click hands the item to while PAINT is on (ClickUp 14ze67xgq25).
+        /// Asked for rather than required, so a scene without one still builds its tiles.
+        /// </summary>
+        [Inject]
+        public void ConstructPaint(IObjectResolver resolver)
+        {
+            if (resolver != null)
+            {
+                resolver.TryResolve(out paint);
+            }
         }
 
         // True while this tile's piece is the one on the cursor, which is what the green says.
@@ -174,8 +188,9 @@ namespace Dojo.Game.UI
             }
 
             var controller = placement;
+            var chosen = paint != null && paint.IsSelected(id);
 
-            if (controller == null || !controller.IsBusy)
+            if (!chosen && (controller == null || !controller.IsBusy))
             {
                 Highlight(false);
             }
@@ -200,6 +215,18 @@ namespace Dojo.Game.UI
         {
             if (eventData.button != PointerEventData.InputButton.Left || !IsUsable)
             {
+                return;
+            }
+
+            // With PAINT on, the click chooses the item to paint across an area instead.
+            if (paint != null && paint.PaintMode)
+            {
+                string problem;
+                if (paint.Select(prefab, id, resource, displayName, out problem))
+                {
+                    Highlight(true);
+                }
+
                 return;
             }
 

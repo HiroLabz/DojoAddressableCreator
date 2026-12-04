@@ -48,6 +48,13 @@ namespace Dojo.Game.Placement
             /// piece; see <c>PlacementController.Rooms.cs</c>.
             /// </summary>
             Room,
+
+            /// <summary>
+            /// A floor plan from the FLOOR tab is following the cursor as a ghost. Refused in one
+            /// case only, where a tile of it would lie on floor already there; see
+            /// <c>PlacementController.Layouts.cs</c>.
+            /// </summary>
+            Layout,
         }
 
         [Header("Wiring")]
@@ -195,6 +202,22 @@ namespace Dojo.Game.Placement
 
         /// <summary>The piece under the player's control, or null.</summary>
         public FurniturePiece Held => held;
+
+        /// <summary>The layer a piece is on while it is being carried.</summary>
+        public int GhostLayer => ghostLayer;
+
+        /// <summary>The layer a piece is on once it is put down.</summary>
+        public int PlacedLayer => placedLayer;
+
+        /// <summary>
+        /// Rebuilds walking and repaths everyone after pieces were put down by something other
+        /// than this controller - a whole fill at once (<see cref="InventoryPainter"/>).
+        /// </summary>
+        public void RefreshAfterBulkPlacement()
+        {
+            RebuildNavigation();
+            RepathActors();
+        }
 
         /// <summary>
         /// Stops a new gesture being started, while leaving one already running alone.
@@ -353,6 +376,10 @@ namespace Dojo.Game.Placement
 
                 case State.Room:
                     TickRoom(mouse);
+                    break;
+
+                case State.Layout:
+                    TickLayout(mouse);
                     break;
             }
         }
@@ -812,6 +839,17 @@ namespace Dojo.Game.Placement
             if (placed != null)
             {
                 placed.Set(prefabId, resource);
+            }
+
+            // Ground keeps the height it is lifted at (below), so it must be lifted at the floor's
+            // own level. Built where the cursor was, over a tile already laid it sat on that tile's
+            // top and every tile from it went down 5cm proud of its neighbours: a step at every
+            // seam (Yuri's 14ze67xgq45).
+            if (piece.IsFloor)
+            {
+                var level = piece.transform.position;
+                level.y = baseHeight;
+                piece.transform.position = level;
             }
 
             held = piece;
@@ -1631,7 +1669,8 @@ namespace Dojo.Game.Placement
                 // shows this one, so it is said out loud.
                 if (hub != null
                     && (previewRejection == PlacementRejection.NoOtherFloor
-                        || previewRejection == PlacementRejection.BlockedOnAnotherFloor))
+                        || previewRejection == PlacementRejection.BlockedOnAnotherFloor
+                        || previewRejection == PlacementRejection.FloorOverlaps))
                 {
                     hub.Publish(new PlacementRefused(previewRejection, -1));
                 }

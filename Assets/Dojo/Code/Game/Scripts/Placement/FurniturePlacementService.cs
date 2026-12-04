@@ -37,6 +37,12 @@ namespace Dojo.Game.Placement
         /// </summary>
         BlockedOnAnotherFloor,
 
+        /// <summary>
+        /// A floor tile that would lie partly over floor already laid on the same floor. Tiles
+        /// meet edge to edge; one half over another shows as a step and an uneven seam.
+        /// </summary>
+        FloorOverlaps,
+
         /// <summary>A wall put on top of something. Walls stand on the floor and nowhere else.</summary>
         WallOffTheFloor,
     }
@@ -258,6 +264,7 @@ namespace Dojo.Game.Placement
         public void RefreshFloors(Transform except)
         {
             floors.Clear();
+            ForgetFloorSlabs();
 
             // Ground the player has laid. Measured from renderers rather than colliders, and
             // deliberately: this project runs with Physics.autoSyncTransforms off, so a collider
@@ -299,6 +306,9 @@ namespace Dojo.Game.Placement
 
         /// <summary>How many patches of ground furniture may currently stand on.</summary>
         public int FloorCount => floors.Count;
+
+        /// <summary>The patches of ground themselves, as last refreshed: read-only.</summary>
+        public IReadOnlyList<Bounds> FloorBounds => floors;
 
         /// <summary>
         /// Complains if a placeable piece has been merged into a static batch. Unity welds
@@ -792,7 +802,7 @@ namespace Dojo.Game.Placement
 
             Bounds own;
             if (floor == null || !floor.IsFloor || snapDistance <= 0f
-                || !TryRendererBounds(floor.gameObject, out own))
+                || !TrySlabBounds(floor, out own))
             {
                 return false;
             }
@@ -872,6 +882,132 @@ namespace Dojo.Game.Placement
             return true;
         }
 
+        /// <summary>
+        /// How far two tiles may run into each other and still count as meeting edge to edge:
+        /// enough for float error and the odd slab a centimetre or two too wide, far less than any
+        /// visible overlap.
+        /// </summary>
+        public const float FloorOverlapTolerance = 0.03f;
+
+        /// <summary>
+        /// Whether <paramref name="floor"/>, where it is now, lies over another floor tile on the
+        /// same floor by more than <see cref="FloorOverlapTolerance"/> on both axes.
+        /// </summary>
+        /// <remarks>
+        /// Measured from renderers, as <see cref="TrySnapFloor"/> and <see cref="RefreshFloors()"/>
+        /// do (the colliders lag the transform here). Pieces under <paramref name="floor"/> are not
+        /// counted, nor is anything under <paramref name="except"/>: a room picked up with its own
+        /// tiles does not overlap itself.
+        /// </remarks>
+        public bool OverlapsFloor(FurniturePiece floor, Transform except = null)
+        {
+            Bounds own;
+            if (floor == null || !TrySlabBounds(floor, out own))
+            {
+                return false;
+            }
+
+            var storey = Grid.StoreyAt(own.max.y);
+            var slabs = FloorSlabs();
+
+            for (var i = 0; i < slabs.Count; i++)
+            {
+                // The cheap test first: almost every tile in the world is nowhere near this one, and
+                // a 500-tile fill asks this for each tile against every other.
+                var slab = slabs[i].bounds;
+                if (!Overlaps(own, slab, FloorOverlapTolerance))
+                {
+                    continue;
+                }
+
+                var other = slabs[i].piece;
+                if (other == null || other == floor || Grid.StoreyAt(slab.max.y) != storey
+                    || other.transform.IsChildOf(floor.transform)
+                    || (except != null && other.transform.IsChildOf(except)))
+                {
+                    continue;
+                }
+
+                return true;
+            }
+
+            return false;
+        }
+
+        /// <summary>
+        /// The tile itself, without what it carries. While a loose tile is dragged, the walls and
+        /// objects standing on its edges ride along as its children, and their renderers would
+        /// widen it past the next tile (Bob's review of #257): only renderers that belong to this
+        /// piece, not to a piece under it, are measured.
+        /// </summary>
+        public static bool TrySlabBounds(FurniturePiece piece, out Bounds bounds)
+        {
+            bounds = new Bounds();
+            var found = false;
+
+            if (piece == null)
+            {
+                return false;
+            }
+
+            foreach (var renderer in piece.GetComponentsInChildren<Renderer>(true))
+            {
+                if (renderer is ParticleSystemRenderer || renderer.GetComponentInParent<FurniturePiece>(true) != piece)
+                {
+                    continue;
+                }
+
+                if (!found) { bounds = renderer.bounds; found = true; }
+                else { bounds.Encapsulate(renderer.bounds); }
+            }
+
+            return found;
+        }
+
+        readonly List<(FurniturePiece piece, Bounds bounds)> slabCache = new List<(FurniturePiece, Bounds)>();
+        int slabCacheFrame = -1;
+
+        /// <summary>
+        /// Every floor tile and its slab, found once a frame while playing. A paint fill checks up
+        /// to <c>MostPieces</c> tiles in one frame and a drag checks one every cell, and a scene-wide
+        /// search for each was a visible freeze (Bob's review of #256). Outside Play, as in the
+        /// tests, it is found afresh each time, since nothing there moves the frame on.
+        /// </summary>
+        List<(FurniturePiece piece, Bounds bounds)> FloorSlabs()
+        {
+            if (Application.isPlaying && slabCacheFrame == Time.frameCount)
+            {
+                return slabCache;
+            }
+
+            slabCache.Clear();
+            slabCacheFrame = Application.isPlaying ? Time.frameCount : -1;
+
+            foreach (var other in FindObjectsByType<FurniturePiece>(FindObjectsInactive.Exclude, FindObjectsSortMode.None))
+            {
+                if (other.IsFloor && TrySlabBounds(other, out var slab))
+                {
+                    slabCache.Add((other, slab));
+                }
+            }
+
+            return slabCache;
+        }
+
+        /// <summary>Forgets this frame's floor tiles, after one was laid, moved or removed.</summary>
+        public void ForgetFloorSlabs() => slabCacheFrame = -1;
+
+        /// <summary>
+        /// Whether two slabs, seen from above, run into each other by more than
+        /// <paramref name="tolerance"/> on both axes. Touching edges and gaps are not overlaps.
+        /// </summary>
+        public static bool Overlaps(Bounds a, Bounds b, float tolerance)
+        {
+            var acrossX = Mathf.Min(a.max.x, b.max.x) - Mathf.Max(a.min.x, b.min.x);
+            var acrossZ = Mathf.Min(a.max.z, b.max.z) - Mathf.Max(a.min.z, b.min.z);
+            return acrossX > tolerance && acrossZ > tolerance;
+        }
+
         /// <summary>Keeps the nearest candidate for one axis, if it is near enough to count.</summary>
         static void Closest(
             float candidate,
@@ -925,12 +1061,16 @@ namespace Dojo.Game.Placement
         /// </summary>
         public PlacementRejection Validate(FurniturePiece piece, Vector3Int origin, Vector2Int rotatedFootprint)
         {
-            // Ground goes wherever it is put. It holds no cells, so nothing can be in its way; it
-            // is not standing on anything, so it cannot be out of bounds; and laying it under
-            // somebody's feet is how a room gets built, not a mistake.
+            // Ground goes wherever there is no ground yet. It holds no cells, so no furniture is in
+            // its way; it is not standing on anything, so it cannot be out of bounds; and laying it
+            // under somebody's feet is how a room gets built, not a mistake. But it may not lie
+            // over floor already there: tiles laid on different patterns of the grid (Rold's
+            // world, an elevator's landing) otherwise end up half over each other, which shows as
+            // a step and an uneven seam (Yuri's 14ze67xgq45). The snap puts it edge to edge with
+            // its neighbour; this keeps it from covering the next one.
             if (piece != null && piece.IsFloor)
             {
-                return PlacementRejection.None;
+                return OverlapsFloor(piece) ? PlacementRejection.FloorOverlaps : PlacementRejection.None;
             }
 
             // A wall stands on the floor: never on a desk, a shelf or another wall.
