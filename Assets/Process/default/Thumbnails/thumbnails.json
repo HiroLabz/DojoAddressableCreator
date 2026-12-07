@@ -1,5 +1,5 @@
 {
-    "generatedUtc": "2026-12-07T14:47:08.5485737Z",
+    "generatedUtc": "2026-12-04T17:16:48.7581784Z",
     "pixelSize": 256,
     "sourceFolder": "Assets/Process/default/Prefabs",
     "pack": "default",
@@ -13,6 +13,17 @@
             "thumbnailFile": "default_accent_side_table.png",
             "thumbnailPath": "Assets/Process/default/Thumbnails/default_accent_side_table.png",
             "thumbnailResource": "default/Thumbnails/default_accent_side_table",
+            "pack": "default"
+        },
+        {
+            "prefabId": "905289e6b7457984780318fb7a7a0376",
+            "prefabName": "default_base_platform",
+            "prefabPath": "Assets/Process/default/Prefabs/default_base_platform.prefab",
+            "prefabResource": "default/default_base_platform",
+            "thumbnailId": "5e603276b5131c249a69e973cf9dd738",
+            "thumbnailFile": "default_base_platform.png",
+            "thumbnailPath": "Assets/Process/default/Thumbnails/default_base_platform.png",
+            "thumbnailResource": "default/Thumbnails/default_base_platform",
             "pack": "default"
         },
         {
@@ -475,6 +486,17 @@
             "thumbnailFile": "default_storage_cabinet.png",
             "thumbnailPath": "Assets/Process/default/Thumbnails/default_storage_cabinet.png",
             "thumbnailResource": "default/Thumbnails/default_storage_cabinet",
+            "pack": "default"
+        },
+        {
+            "prefabId": "bdaa07d4276f24147b6e3eb707ee861b",
+            "prefabName": "default_straight_wall_panel",
+            "prefabPath": "Assets/Process/default/Prefabs/default_straight_wall_panel.prefab",
+            "prefabResource": "default/default_straight_wall_panel",
+            "thumbnailId": "81632845519279a4497c95fc789b341e",
+            "thumbnailFile": "default_straight_wall_panel.png",
+            "thumbnailPath": "Assets/Process/default/Thumbnails/default_straight_wall_panel.png",
+            "thumbnailResource": "default/Thumbnails/default_straight_wall_panel",
             "pack": "default"
         },
         {

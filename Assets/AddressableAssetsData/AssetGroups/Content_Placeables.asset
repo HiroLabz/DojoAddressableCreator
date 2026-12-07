@@ -297,6 +297,12 @@ MonoBehaviour:
     m_SerializedLabels:
     - default
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: bdaa07d4276f24147b6e3eb707ee861b
+    m_Address: default/default_straight_wall_panel
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - default
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: c27787dee7f885244989e31e6cedb6e2
     m_Address: default/default_printer_storage_module
     m_ReadOnly: 0

@@ -661,12 +661,40 @@
             "data": ""
         },
         {
+            "id": "default.defaultstraightwallpanel",
+            "category": "walls",
+            "name": "default_straight_wall_panel",
+            "displayName": "Straight Wall Panel",
+            "address": "default/default_straight_wall_panel",
+            "icon": "default/Thumbnails/default_straight_wall_panel",
+            "target": "",
+            "footprint": {
+                "x": 0,
+                "y": 0
+            },
+            "data": ""
+        },
+        {
             "id": "default.defaultknowledgeshelfmvp",
             "category": "drawers",
             "name": "default_knowledge_shelf_mvp",
             "displayName": "",
             "address": "default/default_knowledge_shelf_mvp",
             "icon": "default/Thumbnails/default_knowledge_shelf_mvp",
+            "target": "",
+            "footprint": {
+                "x": 0,
+                "y": 0
+            },
+            "data": ""
+        },
+        {
+            "id": "default.defaultbaseplatform",
+            "category": "floors",
+            "name": "default_base_platform",
+            "displayName": "Floor Lighted",
+            "address": "default/default_base_platform",
+            "icon": "default/Thumbnails/default_base_platform",
             "target": "",
             "footprint": {
                 "x": 0,
@@ -695,20 +723,6 @@
             "displayName": "",
             "address": "default/default_light_gray_floor_tile_emissive_curve",
             "icon": "default/Thumbnails/default_light_gray_floor_tile_emissive_curve",
-            "target": "",
-            "footprint": {
-                "x": 0,
-                "y": 0
-            },
-            "data": ""
-        },
-        {
-            "id": "default.defaultbaseplatform",
-            "category": "floors",
-            "name": "default_base_platform",
-            "displayName": "Floor 1",
-            "address": "default/default_base_platform",
-            "icon": "default/Thumbnails/default_base_platform",
             "target": "",
             "footprint": {
                 "x": 0,
