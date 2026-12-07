@@ -17,40 +17,50 @@ MonoBehaviour:
   - prefabGuid: b0f99412d6000f046a819131bdf27f8a
     prefabName: default_chair
     displayName: Black Chair
+    isStackable: 1
     missing: 0
   - prefabGuid: 458308f0c43310c4ab34e90089eabc0d
     prefabName: default_chair_blue
     displayName: Blue Chair
+    isStackable: 1
     missing: 0
   - prefabGuid: 5979e6c010b56a64b846b8731e47dea7
     prefabName: default_chair_red
     displayName: Red Chair
+    isStackable: 1
     missing: 0
   - prefabGuid: 7d07125ead86ad34683e56e3ffbbe403
     prefabName: default_floor_1
     displayName: Floor 1
+    isStackable: 1
     missing: 0
   - prefabGuid: 1ec64030ed9feee4f858b88c103386ef
     prefabName: default_monitor_1
     displayName: Monitor 1
+    isStackable: 1
     missing: 0
   - prefabGuid: 22fe59fab85ac764f8f4595df1356939
     prefabName: default_table_orange
     displayName: Orange Table
+    isStackable: 1
     missing: 0
   - prefabGuid: 99eba9f6a26fba948a4767dd6c26c96f
     prefabName: default_table_white
     displayName: Orange Table 2
+    isStackable: 1
     missing: 0
   - prefabGuid: 0cf83f2d27b2fb34b9cd517e301388f8
     prefabName: default_wall_1
     displayName: Wall 1
+    isStackable: 1
     missing: 0
   - prefabGuid: 6b249fa5f679dd74398d08d64feb57a4
     prefabName: default_wall_2
     displayName: Wall 2
+    isStackable: 1
     missing: 0
   - prefabGuid: 9e94b7192d1cc4344a843b191bb9aadd
     prefabName: default_wall_3
     displayName: Wall 3
+    isStackable: 1
     missing: 0

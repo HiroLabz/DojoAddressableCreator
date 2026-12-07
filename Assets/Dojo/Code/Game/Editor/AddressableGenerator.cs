@@ -1399,6 +1399,15 @@ namespace Dojo.Game.Editor
         }
 
         /// <summary>
+        /// The <c>isStackable</c> written for an item: the box ticked in the pack's ItemDisplayNames,
+        /// or stackable when the pack has no such asset or the item was never scanned (ClickUp 14ze67xhw9b).
+        /// </summary>
+        public static bool StackableIn(ItemDisplayNames displayNames, string prefabGuid)
+        {
+            return displayNames == null || displayNames.IsStackableFor(prefabGuid);
+        }
+
+        /// <summary>
         /// Writes this pack's item manifest and registers it into the pack, so the list of what the
         /// Pack contains travels inside the pack rather than alongside it.
         /// </summary>
@@ -1472,6 +1481,7 @@ namespace Dojo.Game.Editor
                     displayName = displayNames != null ? displayNames.DisplayNameFor(entry.prefabId) : string.Empty,
                     address = entry.prefabResource,
                     icon = entry.thumbnailResource,
+                    isStackable = StackableIn(displayNames, entry.prefabId),
                 };
 
                 // A display name given in the manifest by hand is kept: the prefab's name is only

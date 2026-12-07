@@ -9,7 +9,8 @@ namespace Dojo.Game.Editor
     /// <summary>
     /// The name the player sees for every 3D item in one pack, typed by hand. The Addressable
     /// Generator writes it into that pack's <c>items.json</c> as <c>displayName</c>, and the game
-    /// shows it in place of the prefab's name (ClickUp 14ze67xh8wj).
+    /// shows it in place of the prefab's name (ClickUp 14ze67xh8wj). Each item also says whether
+    /// it may be stacked, written as <c>isStackable</c> (ClickUp 14ze67xhw9b).
     /// </summary>
     /// <remarks>
     /// One asset per pack, one pack per folder in <c>Assets/Process</c>:
@@ -50,6 +51,10 @@ namespace Dojo.Game.Editor
 
             [Tooltip("What the player sees, e.g. 'Red Chair'. Empty shows the prefab's name.")]
             public string displayName;
+
+            [Tooltip("The item may stand on other furniture (the game decides by size). Off: never stacked. "
+                + "Written into the pack's items.json as isStackable.")]
+            public bool isStackable = true;
 
             [Tooltip("The prefab was not in the pack's Prefabs folder at the last scan.")]
             public bool missing;
@@ -115,6 +120,16 @@ namespace Dojo.Game.Editor
             return entry != null && !string.IsNullOrWhiteSpace(entry.displayName) ? entry.displayName.Trim() : string.Empty;
         }
 
+        /// <summary>
+        /// Whether the item may be stacked (ClickUp 14ze67xhw9b). An item never scanned counts as
+        /// stackable, the same as a new scan starts it.
+        /// </summary>
+        public bool IsStackableFor(string prefabGuid)
+        {
+            var entry = Find(prefabGuid);
+            return entry == null || entry.isStackable;
+        }
+
         /// <summary>The entry for a prefab, or null when it has never been scanned.</summary>
         public Entry Find(string prefabGuid)
         {
@@ -166,7 +181,7 @@ namespace Dojo.Game.Editor
                 var entry = Find(prefab.Guid);
                 if (entry == null)
                 {
-                    entries.Add(new Entry { prefabGuid = prefab.Guid, prefabName = prefab.Name, displayName = string.Empty });
+                    entries.Add(new Entry { prefabGuid = prefab.Guid, prefabName = prefab.Name, displayName = string.Empty, isStackable = true });
                     result.Added++;
                     continue;
                 }

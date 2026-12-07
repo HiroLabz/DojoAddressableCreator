@@ -119,5 +119,12 @@ namespace Dojo.Framework.Inventory
         public Vector2Int footprint;
 
         public string data;
+
+        /// <summary>
+        /// Whether the item may stand on other furniture: <c>true</c> leaves it to the game (by
+        /// size), <c>false</c> never stacks it. Ticked per item in the Addressable Creator's
+        /// ItemDisplayNames (ClickUp 14ze67xhw9b); written for every item by packs processed since.
+        /// </summary>
+        public bool isStackable = true;
     }
 }
