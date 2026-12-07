@@ -141,7 +141,7 @@ MonoBehaviour:
   - model: LoungePodChair
     prefabName: 
     kind: 0
-    category: 
+    category: furnitures
     animation: 
   - model: LowLoungeTable
     prefabName: 
