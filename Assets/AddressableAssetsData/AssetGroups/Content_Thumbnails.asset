@@ -147,6 +147,12 @@ MonoBehaviour:
     m_SerializedLabels:
     - default
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 6c5ed2a8d7301644687ca35b09a70cfc
+    m_Address: default/Thumbnails/default_light_gray_floor_tile_emissive_straight
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - default
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 6ebd6aaac19647b48ab611e8acda3a0b
     m_Address: default/Thumbnails/default_meeting_chair
     m_ReadOnly: 0
@@ -273,6 +279,12 @@ MonoBehaviour:
     m_SerializedLabels:
     - strawberry
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: b382e166f25d66a4eaefddd97e2e42b0
+    m_Address: default/Thumbnails/default_light_gray_floor_tile_emissive_curve
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - default
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: b7dd7b90909f51e4493594c35036c584
     m_Address: strawberry/Thumbnails/default_floor_1
     m_ReadOnly: 0
@@ -311,6 +323,12 @@ MonoBehaviour:
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: d0211a4dc28fb314b9a2e5f9f4fa4f56
     m_Address: default/Thumbnails/default_dojo_animated_pin
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - default
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: d5fbc6e3fd6bd81448c28d09bee82683
+    m_Address: default/Thumbnails/default_knowledge_shelf_mvp
     m_ReadOnly: 0
     m_SerializedLabels:
     - default

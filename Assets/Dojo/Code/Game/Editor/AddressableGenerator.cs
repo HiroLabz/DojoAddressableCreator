@@ -1474,6 +1474,14 @@ namespace Dojo.Game.Editor
                     icon = entry.thumbnailResource,
                 };
 
+                // A display name given in the manifest by hand is kept: the prefab's name is only
+                // the default, and a re-run must not undo a name someone chose.
+                var given = previous.Find(p => p != null && p.id == item.id);
+                if (given != null && !string.IsNullOrWhiteSpace(given.name) && given.name != item.name)
+                {
+                    item.name = given.name;
+                }
+
                 if (seen.Add(item.id))
                 {
                     items.Add(item);

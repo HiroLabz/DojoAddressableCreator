@@ -260,6 +260,12 @@ MonoBehaviour:
     m_SerializedLabels:
     - default
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 66fd20be7ff53f74a913e6ce763771e1
+    m_Address: default/Materials/mvp_KnowledgeShelf_KnowledgeShelfDisplay
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - default
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 697c92355b2f9f54490498351c7c0d36
     m_Address: default/Meshes/default_knowledge_shelf
     m_ReadOnly: 0
@@ -467,6 +473,11 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels:
     - default
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: cf0dbde05b209e54787b93f2f43d3649
+    m_Address: Assets/Dojo/NewAssets/Prefabs/LightGrayFloorTileEmmisveStraight.mat
+    m_ReadOnly: 0
+    m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: cf2bcf8c8ecf6ab4494b1563c9e79d3f
     m_Address: strawberry/Materials/Material_0.001

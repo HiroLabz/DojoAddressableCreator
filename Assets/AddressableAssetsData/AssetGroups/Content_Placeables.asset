@@ -33,6 +33,12 @@ MonoBehaviour:
     m_SerializedLabels:
     - default
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 14a06bae3f4b0874890a9de0592a3dc7
+    m_Address: default/default_light_gray_floor_tile_emissive_straight
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - default
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 18df6f1e968954b4d933a40dfa25a74b
     m_Address: default/default_dual_workstation_desk
     m_ReadOnly: 0
@@ -89,6 +95,12 @@ MonoBehaviour:
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 280be2120d13c244e846d3182825d180
     m_Address: default/default_table_hologram_effect
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - default
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 38aa6384204b44d4b9ad75d1fdd9e69b
+    m_Address: default/default_knowledge_shelf_mvp
     m_ReadOnly: 0
     m_SerializedLabels:
     - default
@@ -161,6 +173,12 @@ MonoBehaviour:
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 5e3dac2e872e2104ebd0dd90f868be8a
     m_Address: default/default_straight_wall_panel_glass
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - default
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 5e8471a5a3981fa4dbe0f207d3c83200
+    m_Address: default/default_light_gray_floor_tile_emissive_curve
     m_ReadOnly: 0
     m_SerializedLabels:
     - default
