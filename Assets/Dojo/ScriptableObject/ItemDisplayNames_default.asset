@@ -129,6 +129,11 @@ MonoBehaviour:
     displayName: Knowledge Shelf
     isStackable: 1
     missing: 0
+  - prefabGuid: 38aa6384204b44d4b9ad75d1fdd9e69b
+    prefabName: default_knowledge_shelf_mvp
+    displayName: 
+    isStackable: 1
+    missing: 0
   - prefabGuid: 244bf12a8469cd4479fdfd498b3e80bf
     prefabName: default_large_presentation_display
     displayName: Presentation Display
@@ -142,6 +147,16 @@ MonoBehaviour:
   - prefabGuid: 21220b72ed8b9d242b17ec7a0f3e4ed0
     prefabName: default_light_gray_floor_tile
     displayName: Gray Floor
+    isStackable: 1
+    missing: 0
+  - prefabGuid: 5e8471a5a3981fa4dbe0f207d3c83200
+    prefabName: default_light_gray_floor_tile_emissive_curve
+    displayName: 
+    isStackable: 1
+    missing: 0
+  - prefabGuid: 14a06bae3f4b0874890a9de0592a3dc7
+    prefabName: default_light_gray_floor_tile_emissive_straight
+    displayName: 
     isStackable: 1
     missing: 0
   - prefabGuid: d7803fcb5eb973744b9e23e46c62d037

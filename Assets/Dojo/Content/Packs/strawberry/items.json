@@ -14,7 +14,8 @@
                 "x": 0,
                 "y": 0
             },
-            "data": ""
+            "data": "",
+            "isStackable": true
         },
         {
             "id": "strawberry.defaultchairblue",
@@ -28,7 +29,8 @@
                 "x": 0,
                 "y": 0
             },
-            "data": ""
+            "data": "",
+            "isStackable": true
         },
         {
             "id": "strawberry.defaultchairred",
@@ -42,7 +44,8 @@
                 "x": 0,
                 "y": 0
             },
-            "data": ""
+            "data": "",
+            "isStackable": true
         },
         {
             "id": "strawberry.defaultfloor1",
@@ -56,7 +59,8 @@
                 "x": 0,
                 "y": 0
             },
-            "data": ""
+            "data": "",
+            "isStackable": true
         },
         {
             "id": "strawberry.defaultmonitor1",
@@ -70,7 +74,8 @@
                 "x": 0,
                 "y": 0
             },
-            "data": ""
+            "data": "",
+            "isStackable": true
         },
         {
             "id": "strawberry.defaulttableorange",
@@ -84,7 +89,8 @@
                 "x": 0,
                 "y": 0
             },
-            "data": ""
+            "data": "",
+            "isStackable": true
         },
         {
             "id": "strawberry.defaulttablewhite",
@@ -98,7 +104,8 @@
                 "x": 0,
                 "y": 0
             },
-            "data": ""
+            "data": "",
+            "isStackable": true
         },
         {
             "id": "strawberry.defaultwall1",
@@ -112,7 +119,8 @@
                 "x": 0,
                 "y": 0
             },
-            "data": ""
+            "data": "",
+            "isStackable": true
         },
         {
             "id": "strawberry.defaultwall2",
@@ -126,7 +134,8 @@
                 "x": 0,
                 "y": 0
             },
-            "data": ""
+            "data": "",
+            "isStackable": true
         },
         {
             "id": "strawberry.defaultwall3",
@@ -140,7 +149,8 @@
                 "x": 0,
                 "y": 0
             },
-            "data": ""
+            "data": "",
+            "isStackable": true
         }
     ]
 }
