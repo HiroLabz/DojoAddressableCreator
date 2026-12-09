@@ -33,12 +33,6 @@ MonoBehaviour:
     m_SerializedLabels:
     - default
     FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 3381efe8afd991845ba1f8285ca47b59
-    m_Address: default/Floors/default_floor_example
-    m_ReadOnly: 0
-    m_SerializedLabels:
-    - default
-    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 3ac514307f26b22489e38a478ef8d143
     m_Address: default/Floors/Thumbnails/floor_layout_07
     m_ReadOnly: 0
@@ -137,12 +131,6 @@ MonoBehaviour:
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: db0495503c3ad0243b0a9a984097a820
     m_Address: default/Floors/Thumbnails/floor_layout_06
-    m_ReadOnly: 0
-    m_SerializedLabels:
-    - default
-    FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: def150b283155b149beb99ce49ed638d
-    m_Address: default/Floors/Thumbnails/floor_example
     m_ReadOnly: 0
     m_SerializedLabels:
     - default
