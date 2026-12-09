@@ -17,196 +17,260 @@ MonoBehaviour:
   - prefabGuid: 8cc58d85f6a80424eb7439926d196e6b
     prefabName: default_accent_side_table
     displayName: White Table
+    isStackable: 1
     missing: 0
   - prefabGuid: 905289e6b7457984780318fb7a7a0376
     prefabName: default_base_platform
     displayName: Floor Lighted
+    isStackable: 1
     missing: 0
   - prefabGuid: 500dbfa0ac3d6fe4d89d1e05825cf63c
     prefabName: default_control_console
     displayName: Control Console
+    isStackable: 1
     missing: 0
   - prefabGuid: f417d1190f04d4641b4be57d5a0ca680
     prefabName: default_curved_wall_facade
     displayName: Curved Wall
+    isStackable: 1
     missing: 0
   - prefabGuid: f363599b260d60141ad24ab872067c85
     prefabName: default_dashboard_screen
     displayName: Dashboard Screen
+    isStackable: 1
     missing: 0
   - prefabGuid: 961f9abf8c4d8e344932d58fa7a4e4c9
     prefabName: default_desk_beacon
     displayName: Desk Beacon
+    isStackable: 1
     missing: 0
   - prefabGuid: 21e4005cb0472854c8b6773a8a74e946
     prefabName: default_desk_plant
     displayName: Desk Plant
+    isStackable: 1
     missing: 0
   - prefabGuid: ce2afd18ceefc014f86b71e2e3002829
     prefabName: default_dev_lab_desk_bench
     displayName: Lab Desk Bench
+    isStackable: 1
     missing: 0
   - prefabGuid: 442ce05073e23c149bd28e00fae95d2b
     prefabName: default_display_shelf
     displayName: White Shelf
+    isStackable: 1
     missing: 0
   - prefabGuid: a51beec7b1cb7fd4799ba1a482aa79fc
     prefabName: default_divider_wall_large
     displayName: Wall Divider Large
+    isStackable: 1
     missing: 0
   - prefabGuid: 8014836447569204ea5071b1f0f0b0b3
     prefabName: default_divider_wall_medium
     displayName: Wall Divider Medium
+    isStackable: 1
     missing: 0
   - prefabGuid: 9003378b75c49fd4c8847b90f0b8a8f8
     prefabName: default_divider_wall_small
     displayName: Wall Divider Small
+    isStackable: 1
     missing: 0
   - prefabGuid: bc3efb788555e204f8c3e6ca5bad7365
     prefabName: default_dojo_animated_pin
     displayName: Location Pin
+    isStackable: 1
     missing: 0
   - prefabGuid: 205467956f50c764bae67b8bde4a34cb
     prefabName: default_dual_monitor
     displayName: Dual Monitor
+    isStackable: 1
     missing: 0
   - prefabGuid: 18df6f1e968954b4d933a40dfa25a74b
     prefabName: default_dual_workstation_desk
     displayName: Dual Workstation Table
+    isStackable: 1
     missing: 0
   - prefabGuid: 0f186b4291cd8af4886721952da9e171
     prefabName: default_elevator_mvp
     displayName: Elevator
+    isStackable: 1
     missing: 0
   - prefabGuid: a535010710c164e46af7152e9b925a9f
     prefabName: default_entry_portal_wall
     displayName: Portal
+    isStackable: 1
     missing: 0
   - prefabGuid: 9c3d5af9163991949927d53840f3b50e
     prefabName: default_ergonomic_office_chair
     displayName: Office Chair
+    isStackable: 1
     missing: 0
   - prefabGuid: 4e511ea24605371498f29537c58b4d3b
     prefabName: default_front_counter
     displayName: Front Counter
+    isStackable: 1
     missing: 0
   - prefabGuid: cd9a7172229a9b6438e4ed331b3c392e
     prefabName: default_glass_partition
     displayName: Glass Partition
+    isStackable: 1
     missing: 0
   - prefabGuid: e0795dcd2057c4548ad8fe18cf403c8b
     prefabName: default_glass_perimeter_railing
     displayName: Glass Railing
+    isStackable: 1
     missing: 0
   - prefabGuid: 59e53ac0ad39f6f49ba19c9e03c75777
     prefabName: default_hologram_projector
     displayName: Hologram Projector
+    isStackable: 1
     missing: 0
   - prefabGuid: 0a257fc346f1287449a06fef3cc88154
     prefabName: default_knowledge_shelf
     displayName: Knowledge Shelf
+    isStackable: 1
+    missing: 0
+  - prefabGuid: 38aa6384204b44d4b9ad75d1fdd9e69b
+    prefabName: default_knowledge_shelf_mvp
+    displayName: 
+    isStackable: 1
     missing: 0
   - prefabGuid: 244bf12a8469cd4479fdfd498b3e80bf
     prefabName: default_large_presentation_display
     displayName: Presentation Display
+    isStackable: 1
     missing: 0
   - prefabGuid: 9e02e331cec4590469a3321ee4765acf
     prefabName: default_led_trim_light
     displayName: LED Trim Light
+    isStackable: 1
     missing: 0
   - prefabGuid: 21220b72ed8b9d242b17ec7a0f3e4ed0
     prefabName: default_light_gray_floor_tile
     displayName: Gray Floor
+    isStackable: 1
+    missing: 0
+  - prefabGuid: 5e8471a5a3981fa4dbe0f207d3c83200
+    prefabName: default_light_gray_floor_tile_emissive_curve
+    displayName: 
+    isStackable: 1
+    missing: 0
+  - prefabGuid: 14a06bae3f4b0874890a9de0592a3dc7
+    prefabName: default_light_gray_floor_tile_emissive_straight
+    displayName: 
+    isStackable: 1
     missing: 0
   - prefabGuid: d7803fcb5eb973744b9e23e46c62d037
     prefabName: default_long_planter
     displayName: Long Planter
+    isStackable: 1
     missing: 0
   - prefabGuid: 46b3a2d5a8a03c74b976044664edf0f2
     prefabName: default_lounge_pod_chair
     displayName: Pod Chair
+    isStackable: 1
     missing: 0
   - prefabGuid: a5332d6651c41cd4fa5b5c2e3bbb592d
     prefabName: default_low_lounge_table
     displayName: Lounge Table
+    isStackable: 1
     missing: 0
   - prefabGuid: 95f186d2aa38d4848ac5f997c06b0f7f
     prefabName: default_medium_planter
     displayName: Medium Planter
+    isStackable: 1
     missing: 0
   - prefabGuid: cbef470d16ee7e749832b37d563a7c71
     prefabName: default_meeting_chair
     displayName: Meeting Chair
+    isStackable: 1
     missing: 0
   - prefabGuid: 20b7d98f87f66474e8d9b849d984c661
     prefabName: default_meeting_table
     displayName: Meeting Table
+    isStackable: 1
     missing: 0
   - prefabGuid: ee31372df811cfd4396db595d965f463
     prefabName: default_partition_end_cap
     displayName: End Partition
+    isStackable: 1
     missing: 0
   - prefabGuid: 1cd8386a2f5e8fb40b02ee155717aa5c
     prefabName: default_planter_box
     displayName: Planter Box
+    isStackable: 1
     missing: 0
   - prefabGuid: c27787dee7f885244989e31e6cedb6e2
     prefabName: default_printer_storage_module
     displayName: Printer
+    isStackable: 1
     missing: 0
   - prefabGuid: 5d887abc217c8254eaae14b807768fad
     prefabName: default_server_rack_tower
     displayName: Server Rack
+    isStackable: 1
     missing: 0
   - prefabGuid: 58d1a3c9a746ada4488ad4e3a4520f78
     prefabName: default_server_wall_module
     displayName: Server Wall
+    isStackable: 1
     missing: 0
   - prefabGuid: e992921ecc313bc4db3fdf9f97d850c1
     prefabName: default_single_monitor
     displayName: Single Monitor
+    isStackable: 1
     missing: 0
   - prefabGuid: e6527ca2c92b5cf4d88e9c520d699084
     prefabName: default_single_workstation_desk
     displayName: Workstation Desk
+    isStackable: 1
     missing: 0
   - prefabGuid: 39d24dd7728fefe409b855a775ecb7b1
     prefabName: default_small_potted_plant
     displayName: Potted Plant
+    isStackable: 1
     missing: 0
   - prefabGuid: 96cf2207451d4034cb128ef9f744defb
     prefabName: default_storage_cabinet
     displayName: Storage Cabinet
+    isStackable: 1
     missing: 0
   - prefabGuid: bdaa07d4276f24147b6e3eb707ee861b
     prefabName: default_straight_wall_panel
     displayName: Straight Wall Panel
+    isStackable: 1
     missing: 0
   - prefabGuid: 5e3dac2e872e2104ebd0dd90f868be8a
     prefabName: default_straight_wall_panel_glass
     displayName: Straight Wall Glass Panel
+    isStackable: 1
     missing: 0
   - prefabGuid: 9fb3e8943c4afef4a863368479d3fb89
     prefabName: default_supercomputer_mvp
     displayName: Super Computer
+    isStackable: 1
     missing: 0
   - prefabGuid: 280be2120d13c244e846d3182825d180
     prefabName: default_table_hologram_effect
     displayName: Hologram
+    isStackable: 1
     missing: 0
   - prefabGuid: e36fe1c39251d1c46aae988da0804f72
     prefabName: default_tall_potted_plant
     displayName: Tall Potted Plant
+    isStackable: 1
     missing: 0
   - prefabGuid: d1e7a18ba02f65248be0f5c36cc6618c
     prefabName: default_triple_monitor
     displayName: Triple Monitor
+    isStackable: 1
     missing: 0
   - prefabGuid: 59671ef456d141247b5d78fbbc1af595
     prefabName: default_wood_floor_tile
     displayName: Wood Floor
+    isStackable: 1
     missing: 0
   - prefabGuid: f100f77cd80205f4a9c9726d028afbda
     prefabName: default_work_station_return_table
     displayName: Return Table
+    isStackable: 1
     missing: 0

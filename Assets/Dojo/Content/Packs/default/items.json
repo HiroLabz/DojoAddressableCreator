@@ -14,7 +14,8 @@
                 "x": 0,
                 "y": 0
             },
-            "data": ""
+            "data": "",
+            "isStackable": true
         },
         {
             "id": "default.defaultknowledgeshelf",
@@ -28,7 +29,8 @@
                 "x": 0,
                 "y": 0
             },
-            "data": ""
+            "data": "",
+            "isStackable": true
         },
         {
             "id": "default.defaultaccentsidetable",
@@ -42,7 +44,8 @@
                 "x": 0,
                 "y": 0
             },
-            "data": ""
+            "data": "",
+            "isStackable": true
         },
         {
             "id": "default.defaultcontrolconsole",
@@ -56,7 +59,8 @@
                 "x": 0,
                 "y": 0
             },
-            "data": ""
+            "data": "",
+            "isStackable": true
         },
         {
             "id": "default.defaultcurvedwallfacade",
@@ -70,7 +74,8 @@
                 "x": 0,
                 "y": 0
             },
-            "data": ""
+            "data": "",
+            "isStackable": true
         },
         {
             "id": "default.defaultdashboardscreen",
@@ -84,7 +89,8 @@
                 "x": 0,
                 "y": 0
             },
-            "data": ""
+            "data": "",
+            "isStackable": true
         },
         {
             "id": "default.defaultdeskbeacon",
@@ -98,7 +104,8 @@
                 "x": 0,
                 "y": 0
             },
-            "data": ""
+            "data": "",
+            "isStackable": true
         },
         {
             "id": "default.defaultdeskplant",
@@ -112,7 +119,8 @@
                 "x": 0,
                 "y": 0
             },
-            "data": ""
+            "data": "",
+            "isStackable": true
         },
         {
             "id": "default.defaultdevlabdeskbench",
@@ -126,7 +134,8 @@
                 "x": 0,
                 "y": 0
             },
-            "data": ""
+            "data": "",
+            "isStackable": true
         },
         {
             "id": "default.defaultdisplayshelf",
@@ -140,7 +149,8 @@
                 "x": 0,
                 "y": 0
             },
-            "data": ""
+            "data": "",
+            "isStackable": true
         },
         {
             "id": "default.defaultdividerwalllarge",
@@ -154,7 +164,8 @@
                 "x": 0,
                 "y": 0
             },
-            "data": ""
+            "data": "",
+            "isStackable": true
         },
         {
             "id": "default.defaultdividerwallmedium",
@@ -168,7 +179,8 @@
                 "x": 0,
                 "y": 0
             },
-            "data": ""
+            "data": "",
+            "isStackable": true
         },
         {
             "id": "default.defaultdividerwallsmall",
@@ -182,7 +194,8 @@
                 "x": 0,
                 "y": 0
             },
-            "data": ""
+            "data": "",
+            "isStackable": true
         },
         {
             "id": "default.defaultdualmonitor",
@@ -196,7 +209,8 @@
                 "x": 0,
                 "y": 0
             },
-            "data": ""
+            "data": "",
+            "isStackable": true
         },
         {
             "id": "default.defaultdualworkstationdesk",
@@ -210,7 +224,8 @@
                 "x": 0,
                 "y": 0
             },
-            "data": ""
+            "data": "",
+            "isStackable": true
         },
         {
             "id": "default.defaultentryportalwall",
@@ -224,7 +239,8 @@
                 "x": 0,
                 "y": 0
             },
-            "data": ""
+            "data": "",
+            "isStackable": true
         },
         {
             "id": "default.defaultergonomicofficechair",
@@ -238,7 +254,8 @@
                 "x": 0,
                 "y": 0
             },
-            "data": ""
+            "data": "",
+            "isStackable": true
         },
         {
             "id": "default.defaultfrontcounter",
@@ -252,7 +269,8 @@
                 "x": 0,
                 "y": 0
             },
-            "data": ""
+            "data": "",
+            "isStackable": true
         },
         {
             "id": "default.defaultglasspartition",
@@ -266,7 +284,8 @@
                 "x": 0,
                 "y": 0
             },
-            "data": ""
+            "data": "",
+            "isStackable": true
         },
         {
             "id": "default.defaultglassperimeterrailing",
@@ -280,7 +299,8 @@
                 "x": 0,
                 "y": 0
             },
-            "data": ""
+            "data": "",
+            "isStackable": true
         },
         {
             "id": "default.defaulthologramprojector",
@@ -294,7 +314,8 @@
                 "x": 0,
                 "y": 0
             },
-            "data": ""
+            "data": "",
+            "isStackable": true
         },
         {
             "id": "default.defaultlargepresentationdisplay",
@@ -308,7 +329,8 @@
                 "x": 0,
                 "y": 0
             },
-            "data": ""
+            "data": "",
+            "isStackable": true
         },
         {
             "id": "default.defaultledtrimlight",
@@ -322,7 +344,8 @@
                 "x": 0,
                 "y": 0
             },
-            "data": ""
+            "data": "",
+            "isStackable": true
         },
         {
             "id": "default.defaultlightgrayfloortile",
@@ -336,7 +359,8 @@
                 "x": 0,
                 "y": 0
             },
-            "data": ""
+            "data": "",
+            "isStackable": true
         },
         {
             "id": "default.defaultlongplanter",
@@ -350,7 +374,8 @@
                 "x": 0,
                 "y": 0
             },
-            "data": ""
+            "data": "",
+            "isStackable": true
         },
         {
             "id": "default.defaultloungepodchair",
@@ -364,7 +389,8 @@
                 "x": 0,
                 "y": 0
             },
-            "data": ""
+            "data": "",
+            "isStackable": true
         },
         {
             "id": "default.defaultlowloungetable",
@@ -378,7 +404,8 @@
                 "x": 0,
                 "y": 0
             },
-            "data": ""
+            "data": "",
+            "isStackable": true
         },
         {
             "id": "default.defaultmediumplanter",
@@ -392,7 +419,8 @@
                 "x": 0,
                 "y": 0
             },
-            "data": ""
+            "data": "",
+            "isStackable": true
         },
         {
             "id": "default.defaultmeetingchair",
@@ -406,7 +434,8 @@
                 "x": 0,
                 "y": 0
             },
-            "data": ""
+            "data": "",
+            "isStackable": true
         },
         {
             "id": "default.defaultmeetingtable",
@@ -420,7 +449,8 @@
                 "x": 0,
                 "y": 0
             },
-            "data": ""
+            "data": "",
+            "isStackable": true
         },
         {
             "id": "default.defaultpartitionendcap",
@@ -434,7 +464,8 @@
                 "x": 0,
                 "y": 0
             },
-            "data": ""
+            "data": "",
+            "isStackable": true
         },
         {
             "id": "default.defaultplanterbox",
@@ -448,7 +479,8 @@
                 "x": 0,
                 "y": 0
             },
-            "data": ""
+            "data": "",
+            "isStackable": true
         },
         {
             "id": "default.defaultprinterstoragemodule",
@@ -462,7 +494,8 @@
                 "x": 0,
                 "y": 0
             },
-            "data": ""
+            "data": "",
+            "isStackable": true
         },
         {
             "id": "default.defaultserverracktower",
@@ -476,7 +509,8 @@
                 "x": 0,
                 "y": 0
             },
-            "data": ""
+            "data": "",
+            "isStackable": true
         },
         {
             "id": "default.defaultserverwallmodule",
@@ -490,7 +524,8 @@
                 "x": 0,
                 "y": 0
             },
-            "data": ""
+            "data": "",
+            "isStackable": true
         },
         {
             "id": "default.defaultsinglemonitor",
@@ -504,7 +539,8 @@
                 "x": 0,
                 "y": 0
             },
-            "data": ""
+            "data": "",
+            "isStackable": true
         },
         {
             "id": "default.defaultsingleworkstationdesk",
@@ -518,7 +554,8 @@
                 "x": 0,
                 "y": 0
             },
-            "data": ""
+            "data": "",
+            "isStackable": true
         },
         {
             "id": "default.defaultsmallpottedplant",
@@ -532,7 +569,8 @@
                 "x": 0,
                 "y": 0
             },
-            "data": ""
+            "data": "",
+            "isStackable": true
         },
         {
             "id": "default.defaultstoragecabinet",
@@ -546,7 +584,8 @@
                 "x": 0,
                 "y": 0
             },
-            "data": ""
+            "data": "",
+            "isStackable": true
         },
         {
             "id": "default.defaulttablehologrameffect",
@@ -560,7 +599,8 @@
                 "x": 0,
                 "y": 0
             },
-            "data": ""
+            "data": "",
+            "isStackable": true
         },
         {
             "id": "default.defaulttallpottedplant",
@@ -574,7 +614,8 @@
                 "x": 0,
                 "y": 0
             },
-            "data": ""
+            "data": "",
+            "isStackable": true
         },
         {
             "id": "default.defaulttriplemonitor",
@@ -588,7 +629,8 @@
                 "x": 0,
                 "y": 0
             },
-            "data": ""
+            "data": "",
+            "isStackable": true
         },
         {
             "id": "default.defaultwoodfloortile",
@@ -602,7 +644,8 @@
                 "x": 0,
                 "y": 0
             },
-            "data": ""
+            "data": "",
+            "isStackable": true
         },
         {
             "id": "default.defaultworkstationreturntable",
@@ -616,7 +659,8 @@
                 "x": 0,
                 "y": 0
             },
-            "data": ""
+            "data": "",
+            "isStackable": true
         },
         {
             "id": "default.defaultelevatormvp",
@@ -630,7 +674,8 @@
                 "x": 0,
                 "y": 0
             },
-            "data": ""
+            "data": "",
+            "isStackable": true
         },
         {
             "id": "default.defaultsupercomputermvp",
@@ -644,7 +689,8 @@
                 "x": 0,
                 "y": 0
             },
-            "data": ""
+            "data": "",
+            "isStackable": true
         },
         {
             "id": "default.defaultstraightwallpanelglass",
@@ -658,7 +704,8 @@
                 "x": 0,
                 "y": 0
             },
-            "data": ""
+            "data": "",
+            "isStackable": true
         },
         {
             "id": "default.defaultstraightwallpanel",
@@ -672,7 +719,8 @@
                 "x": 0,
                 "y": 0
             },
-            "data": ""
+            "data": "",
+            "isStackable": true
         },
         {
             "id": "default.defaultknowledgeshelfmvp",
@@ -686,7 +734,8 @@
                 "x": 0,
                 "y": 0
             },
-            "data": ""
+            "data": "",
+            "isStackable": true
         },
         {
             "id": "default.defaultbaseplatform",
@@ -700,7 +749,8 @@
                 "x": 0,
                 "y": 0
             },
-            "data": ""
+            "data": "",
+            "isStackable": true
         },
         {
             "id": "default.defaultlightgrayfloortileemissivestraight",
@@ -714,7 +764,8 @@
                 "x": 0,
                 "y": 0
             },
-            "data": ""
+            "data": "",
+            "isStackable": true
         },
         {
             "id": "default.defaultlightgrayfloortileemissivecurve",
@@ -728,7 +779,8 @@
                 "x": 0,
                 "y": 0
             },
-            "data": ""
+            "data": "",
+            "isStackable": true
         }
     ]
 }

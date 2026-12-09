@@ -26,7 +26,8 @@ namespace Dojo.Game.Editor
             EditorGUILayout.HelpBox(
                 "Type the name the player sees for each item in " + names.PrefabFolder + ". The Addressable "
                 + "Generator writes it into the pack's items.json as displayName when the pack is processed; "
-                + "an empty name shows the prefab's name in the game.",
+                + "an empty name shows the prefab's name in the game. Is Stackable is written as isStackable: "
+                + "ticked, the item may stand on other furniture; unticked, it is never stacked.",
                 MessageType.Info);
 
             if (!AssetDatabase.IsValidFolder(names.PrefabFolder))
@@ -130,6 +131,7 @@ namespace Dojo.Game.Editor
                     }
 
                     EditorGUILayout.PropertyField(element.FindPropertyRelative("displayName"), new GUIContent("Display Name"));
+                    EditorGUILayout.PropertyField(element.FindPropertyRelative("isStackable"), new GUIContent("Is Stackable"));
                 }
             }
         }
