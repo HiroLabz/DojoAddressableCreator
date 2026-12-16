@@ -781,6 +781,21 @@
             },
             "data": "",
             "isStackable": true
+        },
+        {
+            "id": "default.defaultportalplaceholder",
+            "category": "others",
+            "name": "default_portal_placeholder",
+            "displayName": "Floor Portal",
+            "address": "default/default_portal_placeholder",
+            "icon": "default/Thumbnails/default_portal_placeholder",
+            "target": "",
+            "footprint": {
+                "x": 0,
+                "y": 0
+            },
+            "data": "",
+            "isStackable": true
         }
     ]
 }

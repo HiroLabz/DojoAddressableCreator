@@ -39,6 +39,12 @@ MonoBehaviour:
     m_SerializedLabels:
     - default
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 087ca2cab2257a44f84edb11fc556de8
+    m_Address: default/Textures/PortalTeleporter/portal_T_Teleporter_Normal
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - default
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 08f6cc1a337923e4d82e462cd4ad2fb9
     m_Address: strawberry/Textures/default_chair_normal
     m_ReadOnly: 0
@@ -101,6 +107,12 @@ MonoBehaviour:
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 1cb16d5a13d70144987c9d1c6f432952
     m_Address: default/Textures/default_table_orange_albedo
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - default
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 1f5d3212d4bbafa4488ed7a274a40987
+    m_Address: default/Textures/PortalTeleporter/portal_T_Teleporter_BaseColor
     m_ReadOnly: 0
     m_SerializedLabels:
     - default
@@ -218,6 +230,12 @@ MonoBehaviour:
     m_SerializedLabels:
     - strawberry
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 489e445491d0c984db8e7cf1b26aef0c
+    m_Address: default/Textures/PortalTeleporter/portal_T_Teleporter_MetalSmooth
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - default
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 4990bce5d10520a41b4b52f4aeaf8b72
     m_Address: default/Textures/default_monitor_1_albedo
     m_ReadOnly: 0
@@ -260,6 +278,12 @@ MonoBehaviour:
     m_SerializedLabels:
     - default
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 62c1188b8fd7b634f80833ac334273f0
+    m_Address: default/Materials/portal_Glow
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - default
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 66fd20be7ff53f74a913e6ce763771e1
     m_Address: default/Materials/mvp_KnowledgeShelf_KnowledgeShelfDisplay
     m_ReadOnly: 0
@@ -274,6 +298,12 @@ MonoBehaviour:
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 6a98116701fcec64ca59d1fd3b81766e
     m_Address: default/Materials/mvp_Plant
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - default
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 6c4bb911bfe79ff4a94c33e6c1036ab4
+    m_Address: default/Textures/PortalTeleporter/portal_Beam_Color
     m_ReadOnly: 0
     m_SerializedLabels:
     - default
@@ -319,6 +349,12 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels:
     - strawberry
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 7c72b4720f24aee4ba11924d999b533b
+    m_Address: default/Textures/PortalTeleporter/portal_Beam_Emissive
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - default
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 8022d8532c1d95a448f08fa74b6176f4
     m_Address: default/Animations/default_supercomputer_mvp
@@ -426,6 +462,12 @@ MonoBehaviour:
     m_SerializedLabels:
     - default
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: b0952f12ca820b04293b00c65bc63e51
+    m_Address: default/Materials/portal_Teleporter
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - default
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: b0c69b0ab96102446ad7fbc54a1856d4
     m_Address: default/Materials/default_knowledge_shelf_books_2
     m_ReadOnly: 0
@@ -446,6 +488,12 @@ MonoBehaviour:
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: b82413e61fcc91348bfd820392029a16
     m_Address: default/Materials/Material_0.009
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - default
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: b82aa07c0a63762458d03bd3dd3c5537
+    m_Address: default/Textures/PortalTeleporter/portal_Glow
     m_ReadOnly: 0
     m_SerializedLabels:
     - default
@@ -484,6 +532,12 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels:
     - strawberry
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: d009d2cda7e08a745a404cf1c859993a
+    m_Address: default/Textures/PortalTeleporter/portal_T_Teleporter_Emissive
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - default
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: d0409218479efe047ab716f35fe7370d
     m_Address: default/Materials/mvp_Base
@@ -545,6 +599,12 @@ MonoBehaviour:
     m_SerializedLabels:
     - default
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: ebbdc6c33b0e4fd4f84940716f23c8d2
+    m_Address: default/Materials/portal_TeleporterBeam
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - default
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: eec4214fac38a0b4a85d3e62b63887f4
     m_Address: shared/PlanarReflectionOverlay
     m_ReadOnly: 0
@@ -552,6 +612,12 @@ MonoBehaviour:
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: f0e836c37b2cc564fa2a73862085911b
     m_Address: default/Materials/Material_0.005
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - default
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: f1960e7632816374c8735ba757c1eabd
+    m_Address: default/Meshes/PortalTeleporter/portal_teleporter
     m_ReadOnly: 0
     m_SerializedLabels:
     - default

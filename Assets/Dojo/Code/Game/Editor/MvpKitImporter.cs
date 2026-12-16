@@ -285,10 +285,16 @@ namespace Dojo.Game.Editor
         /// tile made by hand (their own prefab and material, no model of their own), so they are not
         /// among the kit's pieces.
         /// </para>
+        /// <para>
+        /// 16 Dec: the Floor Portal placeholder, a teleporter pad with a particle glow, until the
+        /// real portal asset arrives (ClickUp 14ze67xk1jj). Model: "SM_Teleporter" by Kain Hunter,
+        /// CC Attribution, https://sketchfab.com/3d-models/sm-teleporter-0a5548319d6e4b88878b0aa7d2322319
+        /// </para>
         static readonly string[] Borrowed =
         {
             "default/default_light_gray_floor_tile_emissive_straight",
             "default/default_light_gray_floor_tile_emissive_curve",
+            "default/default_portal_placeholder",
         };
 
         /// <summary>The prefab name for a model: default_ and the model name in snake case.</summary>
