@@ -15,6 +15,12 @@ MonoBehaviour:
   m_GroupName: Content_Shared
   m_GUID: 91eddfd755a24474f913333d2904c549
   m_SerializeEntries:
+  - m_GUID: 0042309d5625dcd4f96d88a1874fb5b1
+    m_Address: default/Animations/default_portal_placeholder
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - default
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 01315f3862c56a641a7692dd45216283
     m_Address: default/Textures/default_wall_3_normal
     m_ReadOnly: 0

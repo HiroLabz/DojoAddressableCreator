@@ -39,6 +39,12 @@ MonoBehaviour:
     m_SerializedLabels:
     - default
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 20f136283e3165f439c2b11e8962d739
+    m_Address: default/Thumbnails/default_portal_placeholder
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - default
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 2160122716b73c04aa73f3d564306b9c
     m_Address: default/Thumbnails/default_display_shelf
     m_ReadOnly: 0

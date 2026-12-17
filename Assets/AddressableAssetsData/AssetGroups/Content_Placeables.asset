@@ -141,6 +141,12 @@ MonoBehaviour:
     m_SerializedLabels:
     - default
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 57f6387b6ee24fd8a1771288da1f395f
+    m_Address: default/default_portal_placeholder
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - default
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 58d1a3c9a746ada4488ad4e3a4520f78
     m_Address: default/default_server_wall_module
     m_ReadOnly: 0

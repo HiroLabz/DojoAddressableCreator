@@ -199,6 +199,11 @@ MonoBehaviour:
     displayName: Planter Box
     isStackable: 1
     missing: 0
+  - prefabGuid: 57f6387b6ee24fd8a1771288da1f395f
+    prefabName: default_portal_placeholder
+    displayName: Floor Portal
+    isStackable: 1
+    missing: 0
   - prefabGuid: c27787dee7f885244989e31e6cedb6e2
     prefabName: default_printer_storage_module
     displayName: Printer

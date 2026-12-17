@@ -30196,6 +30196,7 @@ MonoBehaviour:
     - default/Rooms/default_room_mvp_sales
     - default/default_light_gray_floor_tile_emissive_straight
     - default/default_light_gray_floor_tile_emissive_curve
+    - default/default_portal_placeholder
     retired: []
 --- !u!4 &1510082292
 Transform:
