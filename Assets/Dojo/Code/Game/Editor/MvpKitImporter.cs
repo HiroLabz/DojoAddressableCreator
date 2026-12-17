@@ -286,9 +286,13 @@ namespace Dojo.Game.Editor
         /// among the kit's pieces.
         /// </para>
         /// <para>
-        /// 16 Dec: the Floor Portal placeholder, a pad with a swirling portal effect, until the real
-        /// portal asset arrives (ClickUp 14ze67xk1jj). The pad model is CC0 (public domain); the
-        /// effect's textures are made in this project.
+        /// 16 Dec: the Floor Portal (ClickUp 14ze67xk1jj). Since 17 Dec its model is Rold's own
+        /// (NewAssets/Portals_SlowFast.fbx, on the shared BaseMaterial): a pad and cap with three
+        /// floating rings, turning slowly while it stands and fast while someone travels through it
+        /// (Animations/default_portal_placeholder.controller, the bool "Travelling"). Its pad is
+        /// Meshes/FloorPortal/floor_portal_base.asset, the model's own with the flat dotted ring
+        /// round its foot raised 5 mm: placement seats a piece's lowest point on the floor, and that
+        /// ring, at the very bottom, flickered against the tiles.
         /// </para>
         static readonly string[] Borrowed =
         {
