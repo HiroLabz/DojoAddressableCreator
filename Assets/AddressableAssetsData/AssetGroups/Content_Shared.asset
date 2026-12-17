@@ -21,6 +21,12 @@ MonoBehaviour:
     m_SerializedLabels:
     - default
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 03e28cd5bbd597343a4a0db00cf4ca69
+    m_Address: default/Textures/PortalPad/portal_fx_swirl
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - default
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 04b3cd70738be2d41ac282f999c1cd1d
     m_Address: default/Textures/default_table_orange_normal
     m_ReadOnly: 0
@@ -35,12 +41,6 @@ MonoBehaviour:
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 071045fdf9786394080dd0229909a363
     m_Address: default/Textures/default_chair_normal
-    m_ReadOnly: 0
-    m_SerializedLabels:
-    - default
-    FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 087ca2cab2257a44f84edb11fc556de8
-    m_Address: default/Textures/PortalTeleporter/portal_T_Teleporter_Normal
     m_ReadOnly: 0
     m_SerializedLabels:
     - default
@@ -68,6 +68,12 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels:
     - strawberry
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 1177566e56f4d4e4b968b72d72ba30a7
+    m_Address: default/Materials/portal_FxBack
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - default
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 156e9fbb308636b4e81e8a0897baf9eb
     m_Address: default/Materials/Pin_Orb_Blue
@@ -111,12 +117,6 @@ MonoBehaviour:
     m_SerializedLabels:
     - default
     FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 1f5d3212d4bbafa4488ed7a274a40987
-    m_Address: default/Textures/PortalTeleporter/portal_T_Teleporter_BaseColor
-    m_ReadOnly: 0
-    m_SerializedLabels:
-    - default
-    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 219d89878b97ac54d9251eee38bdbdeb
     m_Address: strawberry/Textures/default_wall_1_albedo
     m_ReadOnly: 0
@@ -133,6 +133,12 @@ MonoBehaviour:
     m_Address: shared/UIBackgroundBlur
     m_ReadOnly: 0
     m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 2ab6536ee49160341bfc37b13b719a96
+    m_Address: default/Textures/PortalPad/portal_fx_ring
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - default
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 2e46fb829a6ae84468ccc05361f95c14
     m_Address: default/Textures/default_wall_3_albedo
@@ -175,6 +181,12 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels:
     - strawberry
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 3765ddf3191eeb54784d667252d9edfe
+    m_Address: default/Textures/PortalPad/portal_fx_core
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - default
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 39d2d03f9ec1c4041b287ec6899ae36d
     m_Address: default/Materials/Pin_Orb_Highlight
@@ -230,14 +242,14 @@ MonoBehaviour:
     m_SerializedLabels:
     - strawberry
     FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 489e445491d0c984db8e7cf1b26aef0c
-    m_Address: default/Textures/PortalTeleporter/portal_T_Teleporter_MetalSmooth
+  - m_GUID: 4990bce5d10520a41b4b52f4aeaf8b72
+    m_Address: default/Textures/default_monitor_1_albedo
     m_ReadOnly: 0
     m_SerializedLabels:
     - default
     FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 4990bce5d10520a41b4b52f4aeaf8b72
-    m_Address: default/Textures/default_monitor_1_albedo
+  - m_GUID: 4c7371582051ee049a1c3411780beed0
+    m_Address: default/Materials/portal_FxRing
     m_ReadOnly: 0
     m_SerializedLabels:
     - default
@@ -278,8 +290,8 @@ MonoBehaviour:
     m_SerializedLabels:
     - default
     FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 62c1188b8fd7b634f80833ac334273f0
-    m_Address: default/Materials/portal_Glow
+  - m_GUID: 64373b6ac9b92074693832fdcf8e8a07
+    m_Address: default/Meshes/PortalPad/portal_pad
     m_ReadOnly: 0
     m_SerializedLabels:
     - default
@@ -298,12 +310,6 @@ MonoBehaviour:
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 6a98116701fcec64ca59d1fd3b81766e
     m_Address: default/Materials/mvp_Plant
-    m_ReadOnly: 0
-    m_SerializedLabels:
-    - default
-    FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 6c4bb911bfe79ff4a94c33e6c1036ab4
-    m_Address: default/Textures/PortalTeleporter/portal_Beam_Color
     m_ReadOnly: 0
     m_SerializedLabels:
     - default
@@ -350,12 +356,6 @@ MonoBehaviour:
     m_SerializedLabels:
     - strawberry
     FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 7c72b4720f24aee4ba11924d999b533b
-    m_Address: default/Textures/PortalTeleporter/portal_Beam_Emissive
-    m_ReadOnly: 0
-    m_SerializedLabels:
-    - default
-    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 8022d8532c1d95a448f08fa74b6176f4
     m_Address: default/Animations/default_supercomputer_mvp
     m_ReadOnly: 0
@@ -386,6 +386,12 @@ MonoBehaviour:
     m_SerializedLabels:
     - default
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 8b5ca188d9bbc21479342e83b6856be9
+    m_Address: default/Materials/portal_FxGlow
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - default
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 8b70469addbee44468f000b949df6fa6
     m_Address: default/Textures/default_chair_blue_albedo
     m_ReadOnly: 0
@@ -399,6 +405,12 @@ MonoBehaviour:
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 8e71f2c319e2cfe42bd00c7954c62545
     m_Address: default/Materials/mvp_DeskAccessories
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - default
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 9163c4ff317c67448a38b3dd8e68c08f
+    m_Address: default/Materials/portal_FxSpark
     m_ReadOnly: 0
     m_SerializedLabels:
     - default
@@ -462,12 +474,6 @@ MonoBehaviour:
     m_SerializedLabels:
     - default
     FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: b0952f12ca820b04293b00c65bc63e51
-    m_Address: default/Materials/portal_Teleporter
-    m_ReadOnly: 0
-    m_SerializedLabels:
-    - default
-    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: b0c69b0ab96102446ad7fbc54a1856d4
     m_Address: default/Materials/default_knowledge_shelf_books_2
     m_ReadOnly: 0
@@ -492,12 +498,6 @@ MonoBehaviour:
     m_SerializedLabels:
     - default
     FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: b82aa07c0a63762458d03bd3dd3c5537
-    m_Address: default/Textures/PortalTeleporter/portal_Glow
-    m_ReadOnly: 0
-    m_SerializedLabels:
-    - default
-    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: bc87a92c166e4484489ceedeec5e5703
     m_Address: default/Textures/default_floor_1_normal
     m_ReadOnly: 0
@@ -516,6 +516,12 @@ MonoBehaviour:
     m_SerializedLabels:
     - strawberry
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: c8fb8726018e4d54793ab5e13fdd5d1f
+    m_Address: default/Materials/portal_PadAccent
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - default
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: cb54006d5a584af448978ea1e8993afe
     m_Address: default/Materials/Pin_Orb_Diamond
     m_ReadOnly: 0
@@ -533,14 +539,20 @@ MonoBehaviour:
     m_SerializedLabels:
     - strawberry
     FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: d009d2cda7e08a745a404cf1c859993a
-    m_Address: default/Textures/PortalTeleporter/portal_T_Teleporter_Emissive
+  - m_GUID: cf3dbda7aa569e247a80adfdf049061b
+    m_Address: default/Materials/portal_PadMain
     m_ReadOnly: 0
     m_SerializedLabels:
     - default
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: d0409218479efe047ab716f35fe7370d
     m_Address: default/Materials/mvp_Base
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - default
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: d1087abc0ad15f042b3e0c3b8de54347
+    m_Address: default/Textures/PortalPad/portal_fx_glow
     m_ReadOnly: 0
     m_SerializedLabels:
     - default
@@ -557,6 +569,12 @@ MonoBehaviour:
     m_SerializedLabels:
     - default
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: d80ed909c803dc84c8508238913e598b
+    m_Address: default/Textures/PortalPad/portal_fx_spark
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - default
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: d981c71207e4de34c934137efc54d39c
     m_Address: default/Materials/mvp_Supercomputer_Supercomputer_material
     m_ReadOnly: 0
@@ -569,8 +587,20 @@ MonoBehaviour:
     m_SerializedLabels:
     - default
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: dd88c36d3a6418f44b442e832e4ba1f5
+    m_Address: default/Materials/portal_PadDark
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - default
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: dea190b183b4b1d499ad9e9d3865fcd2
     m_Address: default/Materials/Material_0.003
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - default
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: e440d2004fb09ee4cb7985de2f3cc408
+    m_Address: default/Textures/PortalPad/portal_fx_disc
     m_ReadOnly: 0
     m_SerializedLabels:
     - default
@@ -599,12 +629,6 @@ MonoBehaviour:
     m_SerializedLabels:
     - default
     FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: ebbdc6c33b0e4fd4f84940716f23c8d2
-    m_Address: default/Materials/portal_TeleporterBeam
-    m_ReadOnly: 0
-    m_SerializedLabels:
-    - default
-    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: eec4214fac38a0b4a85d3e62b63887f4
     m_Address: shared/PlanarReflectionOverlay
     m_ReadOnly: 0
@@ -616,8 +640,8 @@ MonoBehaviour:
     m_SerializedLabels:
     - default
     FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: f1960e7632816374c8735ba757c1eabd
-    m_Address: default/Meshes/PortalTeleporter/portal_teleporter
+  - m_GUID: f378a7ab9092f5141b3c300848261605
+    m_Address: default/Materials/portal_FxSwirl
     m_ReadOnly: 0
     m_SerializedLabels:
     - default
@@ -636,6 +660,12 @@ MonoBehaviour:
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: f700205c1ec05ca44a6b0ec80fc57597
     m_Address: default/Textures/default_chair_red_albedo
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - default
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: f78f1687335b46449b627f67ce13f133
+    m_Address: default/Materials/portal_FxCore
     m_ReadOnly: 0
     m_SerializedLabels:
     - default

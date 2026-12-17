@@ -286,9 +286,9 @@ namespace Dojo.Game.Editor
         /// among the kit's pieces.
         /// </para>
         /// <para>
-        /// 16 Dec: the Floor Portal placeholder, a teleporter pad with a particle glow, until the
-        /// real portal asset arrives (ClickUp 14ze67xk1jj). Model: "SM_Teleporter" by Kain Hunter,
-        /// CC Attribution, https://sketchfab.com/3d-models/sm-teleporter-0a5548319d6e4b88878b0aa7d2322319
+        /// 16 Dec: the Floor Portal placeholder, a pad with a swirling portal effect, until the real
+        /// portal asset arrives (ClickUp 14ze67xk1jj). The pad model is CC0 (public domain); the
+        /// effect's textures are made in this project.
         /// </para>
         static readonly string[] Borrowed =
         {
