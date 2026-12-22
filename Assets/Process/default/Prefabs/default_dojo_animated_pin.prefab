@@ -53,11 +53,11 @@ MonoBehaviour:
   glowMaterialName: Pin_Orb_Blue
   glowOnEnable: 1
   glowColor: {r: 0, g: 0.5, b: 0.95, a: 1}
-  glowIntensity: 3
+  glowIntensity: 1
   usePointLight: 1
   lightColor: {r: 0.2, g: 0.65, b: 1, a: 1}
-  lightIntensity: 2
-  lightRange: 1.5
+  lightIntensity: 0.5
+  lightRange: 1
 --- !u!1 &5265726973811485378
 GameObject:
   m_ObjectHideFlags: 0
